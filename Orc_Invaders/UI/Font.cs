@@ -1,5 +1,7 @@
 ﻿using Framework;
 using OpenTK.Graphics.OpenGL;
+using GLTextureMinFilter = OpenTK.Graphics.OpenGL.TextureMinFilter;
+using GLTextureMagFilter = OpenTK.Graphics.OpenGL.TextureMagFilter;
 using OpenTK.Mathematics;
 using Zenseless.OpenTK;
 
@@ -20,13 +22,17 @@ internal readonly record struct Font(Texture2D Texture, uint CharacterColumns, u
     internal readonly void Draw(string text, float x, float y, float size)
     {
         Texture.Bind();
+        GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)GLTextureMinFilter.Nearest);
+        GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)GLTextureMagFilter.Nearest);
+        GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)TextureWrapMode.ClampToEdge);
+        GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)TextureWrapMode.ClampToEdge);
         GL.Color4(Color4.White);
 
         const uint firstCharacter = 32;
         // Start at x - size because the loop now translates at the start or 
         // better yet, just translate at the BOTTOM of the loop.
-        Box2 rect = new(x, y, x + size, y + size); 
-        
+        Box2 rect = new(x, y, x + size, y + size);
+
         foreach (var spriteId in SpriteSheetTools.StringToSpriteIds(text, firstCharacter))
         {
             var texCoords = Framework.SpriteSheetTools.CalcTexCoords(spriteId, CharacterColumns, CharacterRows);

@@ -8,5 +8,6 @@ namespace Orc_Invaders.Scenes
     {
         void Update(float deltaTime);
         void Render();
+        void OnMouseClick(float xNormalized, float yNormalized);
     }
 }
