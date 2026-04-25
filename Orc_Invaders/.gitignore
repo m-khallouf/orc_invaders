@@ -1,0 +1,70 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# Local environment variables
+.env
+.env.local
+
+# Build folders
+out/
+dist/
+
+# NuGet
+*.nupkg
+*.snupkg
+*.symbols.nupkg
+.nuget/
+
+# Test Results
+TestResults/
+*.trx
+
+# ReSharper
+.resharper
+.resharper.user
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Application-specific
+*.log
