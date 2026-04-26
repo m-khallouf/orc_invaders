@@ -43,11 +43,6 @@ public static class EmbeddedResource
 			throw new ArgumentException($"Could not find resource '{name}' in resources\n'{names}'");
 		}
 		return stream;
-
-        foreach (var res in EmbeddedResource.EnumerateResources())
-        {
-            Console.WriteLine(res);
-        }
     }
 
 	private static readonly Assembly _assembly = Assembly.GetEntryAssembly() ?? throw new ApplicationException("No entry assembly. Are you calling the code from an unmanaged source?");
