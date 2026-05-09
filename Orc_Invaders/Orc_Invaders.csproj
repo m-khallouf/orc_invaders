@@ -1,23 +1,19 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.13.0" />
     <PackageReference Include="Zenseless.OpenTK" Version="0.1.97" />
   </ItemGroup>
-
   <ItemGroup>
     <Folder Include="Entities\" />
   </ItemGroup>
-
   <ItemGroup>
     <EmbeddedResource Include="Assets\**\*" />
+    <Compile Include="Framework\\InputManager.cs" />
   </ItemGroup>
-
 </Project>
