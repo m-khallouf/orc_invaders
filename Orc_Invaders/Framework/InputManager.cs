@@ -1,0 +1,41 @@
+using Framework;
+using OpenTK.Windowing.Common;
+using OpenTK.Windowing.Desktop;
+using OpenTK.Windowing.GraphicsLibraryFramework;
+using System;
+
+namespace Orc_Invaders.Framework
+{
+    public class InputManager
+    {
+        private readonly GameWindow _window;
+        private readonly Action<float, float> _onMouseClick;
+
+        public InputManager(GameWindow window, Action<float, float> onMouseClick)
+        {
+            _window = window;
+            _onMouseClick = onMouseClick;
+            _window.MouseDown += OnMouseDown;
+        }
+
+        private void OnMouseDown(MouseButtonEventArgs args)
+        {
+            if (args.Button == MouseButton.Left)
+            {
+                var size = _window.ClientSize;
+                var cursor = _window.MousePosition;
+                if (size.X > 0 && size.Y > 0)
+                {
+                    float x = (cursor.X / size.X) * 2f - 1f;
+                    float y = 1f - (cursor.Y / size.Y) * 2f;
+                    _onMouseClick(x, y);
+                }
+            }
+        }
+
+        public void Unregister()
+        {
+            _window.MouseDown -= OnMouseDown;
+        }
+    }
+}
