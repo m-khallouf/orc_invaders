@@ -13,6 +13,7 @@ class Program
         var window = ExampleWindow.Create();
         var game = new GameManager();
         var inputManager = new InputManager(window, game.OnMouseClick);
+        game.SetInputManager(inputManager);
 
         while (window.NextFrame())
         {

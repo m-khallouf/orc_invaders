@@ -58,13 +58,13 @@ namespace Orc_Invaders.Scenes
             _currentStrings = MenuSceneStrings.GetStrings(Language.English);
         }
 
-        public void Update(float deltaTime)
+        public void Update(float deltaTime, Framework.InputManager inputManager)
         {
             if (!_mouseClicked) return;
 
             _mouseClicked = false;
             var mousePos = new Vector2(_mouseX, _mouseY);
-            
+
             if (HandleMenuNavigation(mousePos)) return;
 
             HandleLanguageSelection(mousePos);
