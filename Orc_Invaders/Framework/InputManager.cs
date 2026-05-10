@@ -1,8 +1,6 @@
-using Framework;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
-using System;
 
 namespace Orc_Invaders.Framework
 {
