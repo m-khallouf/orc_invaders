@@ -1,6 +1,7 @@
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
+using OpenTK.Mathematics;
 
 namespace Orc_Invaders.Framework
 {
@@ -34,6 +35,24 @@ namespace Orc_Invaders.Framework
         public void Unregister()
         {
             _window.MouseDown -= OnMouseDown;
+        }
+
+        public Vector2 GetMovementVector()
+        {
+            var keyboard = _window.KeyboardState;
+            var movement = Vector2.Zero;
+
+            if (keyboard.IsKeyDown(Keys.W)) movement.Y += 1f;
+            if (keyboard.IsKeyDown(Keys.S)) movement.Y -= 1f;
+            if (keyboard.IsKeyDown(Keys.A)) movement.X -= 1f;
+            if (keyboard.IsKeyDown(Keys.D)) movement.X += 1f;
+
+            if (movement.LengthSquared > 1f)
+            {
+                movement = movement.Normalized();
+            }
+
+            return movement;
         }
     }
 }

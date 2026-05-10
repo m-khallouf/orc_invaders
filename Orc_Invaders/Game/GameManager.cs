@@ -5,11 +5,17 @@ namespace Orc_Invaders.Game
     internal class GameManager
     {
         private IScene _currentScene;
+        private Framework.InputManager? _inputManager;
         public Language CurrentLanguage { get; private set; } = Language.English;
 
         public GameManager()
         {
             _currentScene = new MenuScene(this);
+        }
+
+        public void SetInputManager(Framework.InputManager inputManager)
+        {
+            _inputManager = inputManager;
         }
 
         public void SwitchScene(IScene newScene)
@@ -24,7 +30,8 @@ namespace Orc_Invaders.Game
 
         public void Update(float deltaTime)
         {
-            _currentScene.Update(deltaTime);
+            if (_inputManager is null) return;
+            _currentScene.Update(deltaTime, _inputManager);
         }
 
         public void OnMouseClick(float xNormalized, float yNormalized)
