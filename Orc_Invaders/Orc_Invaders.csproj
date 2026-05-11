@@ -10,9 +10,6 @@
     <PackageReference Include="Zenseless.OpenTK" Version="0.1.97" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Entities\" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="Assets\**\*" />
     <Compile Include="Framework\\InputManager.cs" />
   </ItemGroup>
