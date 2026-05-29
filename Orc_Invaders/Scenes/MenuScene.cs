@@ -1,4 +1,5 @@
 ﻿using Framework;
+using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using Orc_Invaders.Game;
 using Orc_Invaders.UI;
@@ -96,6 +97,8 @@ namespace Orc_Invaders.Scenes
 
         public void Render()
         {
+            var aspectScale = OpenTK.Mathematics.Matrix4.Identity;
+            GL.LoadMatrix(ref aspectScale);
             Draw.Sprite(_background, _fullScreenBounds, _fullTextureSource);
 
             _playButton.DrawButton();

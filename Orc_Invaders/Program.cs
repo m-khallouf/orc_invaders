@@ -1,19 +1,23 @@
 ﻿using Framework;
 using OpenTK.Graphics.OpenGL;
-using OpenTK.Mathematics;
-using OpenTK.Windowing.GraphicsLibraryFramework;
-using Orc_Invaders.Game;
 using Orc_Invaders.Framework;
+using Orc_Invaders.Game;
 
 class Program
 {
     static void Main()
     {
-
         var window = ExampleWindow.Create();
         var game = new GameManager();
         var inputManager = new InputManager(window, game.OnMouseClick);
         game.SetInputManager(inputManager);
+
+        game.SetAspect(window.ClientSize.X / (float)window.ClientSize.Y);
+        window.Resize += args =>
+        {
+            GL.Viewport(0, 0, args.Width, args.Height);
+            game.SetAspect(args.Width / (float)args.Height);
+        };
 
         while (window.NextFrame())
         {

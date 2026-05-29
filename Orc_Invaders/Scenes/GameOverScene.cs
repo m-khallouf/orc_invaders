@@ -2,7 +2,6 @@ using Framework;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using Orc_Invaders.Game;
-using Orc_Invaders.UI;
 using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Scenes
@@ -52,7 +51,9 @@ namespace Orc_Invaders.Scenes
 
         public void Render()
         {
-            GL.ClearColor(Color4.CornflowerBlue);
+            var aspectScale = OpenTK.Mathematics.Matrix4.Identity;
+            GL.LoadMatrix(ref aspectScale);
+            GL.ClearColor(Color4.Black);
             Draw.Sprite(_background, _fullScreenBounds, _fullTextureSource);
 
             // Draw "GAME OVER" text
