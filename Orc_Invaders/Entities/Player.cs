@@ -1,9 +1,6 @@
 ﻿using Framework;
 using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Entities
@@ -59,7 +56,15 @@ namespace Orc_Invaders.Entities
             {
                 const float playerSpeed = 1f;
                 var delta = movement * playerSpeed * deltaTime;
-                bounds = new Box2(bounds.Min + delta, bounds.Max + delta);
+                var newBounds = new Box2(bounds.Min + delta, bounds.Max + delta);
+
+                // X Grenzen
+                if (newBounds.Min.X >= -2f && newBounds.Max.X <= 2f)
+                    bounds = new Box2(new Vector2(newBounds.Min.X, bounds.Min.Y), new Vector2(newBounds.Max.X, bounds.Max.Y));
+
+                // Y Grenzen
+                if (newBounds.Min.Y >= -1f && newBounds.Max.Y <= 1f)
+                    bounds = new Box2(new Vector2(bounds.Min.X, newBounds.Min.Y), new Vector2(bounds.Max.X, newBounds.Max.Y));
             }
         }
     }
