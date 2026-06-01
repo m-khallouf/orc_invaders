@@ -48,6 +48,7 @@ namespace Orc_Invaders.Scenes
         public void OnMouseClick(float xNormalized, float yNormalized)
         {
             // TODO: Handle mouse clicks in game
+            _player.Shoot();
         }
     }
 }
