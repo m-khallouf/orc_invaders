@@ -23,7 +23,7 @@ namespace Orc_Invaders.Entities
             bounds = new Box2(-0.2f, -0.8f, 0.2f, -0.6f);
             _playerTexture = EmbeddedResource.LoadTexture("gandalfStart.png");
             Vector2 center = bounds.Center;
-            Vector2 halfSize = (bounds.Max - bounds.Min) * 0.5f;
+            Vector2 halfSize = (bounds.Max - bounds.Min);
             CollisionShape = new BoxCollider { Center = center, HalfSize = halfSize, Rotation = 0f };
         }
 
@@ -75,10 +75,11 @@ namespace Orc_Invaders.Entities
             }
         }
 
+        //Player Hitbox
         private void UpdateCollisionShape()
         {
             Vector2 center = bounds.Center;
-            Vector2 halfSize = (bounds.Max - bounds.Min) * 0.5f;
+            Vector2 halfSize = (bounds.Max - bounds.Min) * 0.1f;
             CollisionShape.Center = center;
             CollisionShape.HalfSize = halfSize;
         }

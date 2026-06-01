@@ -1,8 +1,5 @@
 ﻿using Framework;
 using OpenTK.Mathematics;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Entities
@@ -16,7 +13,7 @@ namespace Orc_Invaders.Entities
         private float _timer = 0f;
         private bool _weaponsSpawned = false;
 
-        private const float WeaponSpawnDelay = 3f;
+        private const float WeaponSpawnDelay = 2f;
         private const float WeaponSize = 0.05f;
 
         private readonly Texture2D _enemyTexture;
@@ -60,13 +57,13 @@ namespace Orc_Invaders.Entities
             }
 
             // Spawn Weapons
-            if (!_weaponsSpawned && _timer >= WeaponSpawnDelay)
+            if (_timer >= WeaponSpawnDelay)
             {
                 foreach (var enemy in _enemies)
                 {
                     _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize));
                 }
-                _weaponsSpawned = true;
+                _timer = 0f;
             }
 
             // Update Weapons
@@ -82,6 +79,11 @@ namespace Orc_Invaders.Entities
                 {
                     _player.TakeDamage();
                 }
+            }
+            // Check collision between player bullets and enemies
+            foreach (var bullet in _player.Bullets)
+            {
+                _enemies.RemoveAll(kill => kill.CollisionShape.Intersects(bullet.CollisionShape));
             }
         }
 
