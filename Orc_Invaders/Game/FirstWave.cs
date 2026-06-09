@@ -85,7 +85,9 @@ namespace Orc_Invaders.Entities
             // Check collision between player bullets and enemies
             foreach (var bullet in _player.Bullets)
             {
-                _enemies.RemoveAll(kill => kill.CollisionShape.Intersects(bullet.CollisionShape));
+                if (!bullet.IsActive) continue;
+                if (_enemies.RemoveAll(e => e.CollisionShape.Intersects(bullet.CollisionShape)) > 0)
+                    bullet.Deactivate();
             }
         }
 

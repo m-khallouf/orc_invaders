@@ -7,11 +7,13 @@ namespace Orc_Invaders.Entities
     internal class Weapon
     {
         public Box2 bounds;
+        public bool IsActive { get; private set; } = true;
+        public void Deactivate() => IsActive = false;
+        public bool IsOutOfBounds => bounds.Max.Y > 1f || bounds.Min.Y < -1f || !IsActive;
         private readonly Texture2D _texture;
         private const float gravity = 0.5f;
         private const float bulletSpeed = 1f;
         public BoxCollider CollisionShape { get; private set; }
-        public bool IsOutOfBounds => bounds.Max.Y > 1f || bounds.Min.Y < -1f;
         public Weapon(Vector2 position, float size)
         {
             _texture = EmbeddedResource.LoadTexture("sword.png");
