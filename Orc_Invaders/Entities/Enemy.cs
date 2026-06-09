@@ -1,8 +1,5 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Orc_Invaders.Entities
 {
@@ -36,10 +33,10 @@ namespace Orc_Invaders.Entities
             for (int i = 0; i < count; i++)
             {
                 // We offset each enemy slightly so they aren't all on top of each other
-                float xOffset = i * 0.4f; 
+                float xOffset = i * 0.4f;
                 Vector2 start = new(startX + xOffset, y);
                 Vector2 end = new(endX + xOffset, y);
-                
+
                 list.Add(new Enemy(start, end, size));
             }
         }
@@ -68,9 +65,12 @@ namespace Orc_Invaders.Entities
             UpdateCollisionShape();
         }
 
+        // Enemy Hitbox
         private void UpdateCollisionShape()
         {
             CollisionShape.Center = bounds.Center;
+            var halfSize = new Vector2(Size * 2f, Size) * 0.3f;
+            CollisionShape.HalfSize = halfSize;
         }
     }
 }

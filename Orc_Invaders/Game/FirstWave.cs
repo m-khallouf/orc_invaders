@@ -1,14 +1,12 @@
 ﻿using Framework;
 using OpenTK.Mathematics;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Entities
 {
     internal class FirstWave
     {
+
         private readonly List<Enemy> _enemies = new();
         private readonly List<Weapon> _weapons = new();
         private Player _player;
@@ -16,7 +14,7 @@ namespace Orc_Invaders.Entities
         private float _timer = 0f;
         private bool _weaponsSpawned = false;
 
-        private const float WeaponSpawnDelay = 3f;
+        private const float WeaponSpawnDelay = 2f;
         private const float WeaponSize = 0.05f;
 
         private readonly Texture2D _enemyTexture;
@@ -31,13 +29,14 @@ namespace Orc_Invaders.Entities
 
         public FirstWave(Player player)
         {
-            _enemyTexture = EmbeddedResource.LoadTexture("orcStart.png");
+            _enemyTexture = EmbeddedResource.LoadTexture("orc.png");
             _enemyWeapon = EmbeddedResource.LoadTexture("sword.png");
-            _playerTexture = EmbeddedResource.LoadTexture("gandalfStart.png");
+            _playerTexture = EmbeddedResource.LoadTexture("gandalf.png");
 
             _player = player;
 
-            Enemy.CreateWave(_enemies, 3, -0.9f, 0.1f, 0.8f, 0.1f);
+            Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f);
+            Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.6f, 0.1f);
         }
 
         public void Update(float deltaTime)
@@ -60,13 +59,13 @@ namespace Orc_Invaders.Entities
             }
 
             // Spawn Weapons
-            if (!_weaponsSpawned && _timer >= WeaponSpawnDelay)
+            if (_timer >= WeaponSpawnDelay)
             {
                 foreach (var enemy in _enemies)
                 {
                     _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize));
                 }
-                _weaponsSpawned = true;
+                _timer = 0f;
             }
 
             // Update Weapons
@@ -82,6 +81,13 @@ namespace Orc_Invaders.Entities
                 {
                     _player.TakeDamage();
                 }
+            }
+            // Check collision between player bullets and enemies
+            foreach (var bullet in _player.Bullets)
+            {
+                if (!bullet.IsActive) continue;
+                if (_enemies.RemoveAll(e => e.CollisionShape.Intersects(bullet.CollisionShape)) > 0)
+                    bullet.Deactivate();
             }
         }
 

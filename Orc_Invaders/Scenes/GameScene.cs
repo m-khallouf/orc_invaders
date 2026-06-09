@@ -1,10 +1,8 @@
-using Framework;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using Orc_Invaders.Entities;
 using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
-using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Scenes
 {
@@ -21,7 +19,6 @@ namespace Orc_Invaders.Scenes
             _gameManager = gameManager;
             _player = new Player();
             _firstWave = new FirstWave(_player);
-
         }
 
         public void Update(float deltaTime, InputManager inputManager)
@@ -39,13 +36,17 @@ namespace Orc_Invaders.Scenes
         public void Render()
         {
             GL.ClearColor(Color4.CornflowerBlue);
-
+            float aspect = _gameManager.GetAspect();
+            var aspectScale = Zenseless.OpenTK.Transformation2d.Scale(1f / aspect, 1f);
+            GL.LoadMatrix(ref aspectScale);
             _firstWave.Render(_fullTextureSource);
+            var identity = Matrix4.Identity;
+            GL.LoadMatrix(ref identity);
         }
 
         public void OnMouseClick(float xNormalized, float yNormalized)
         {
-            // TODO: Handle mouse clicks in game
+            _player.Shoot();
         }
     }
 }

@@ -6,6 +6,10 @@ namespace Orc_Invaders.Game
     {
         private IScene _currentScene;
         private Framework.InputManager? _inputManager;
+        private float _windowAspect = 1f;
+
+        public void SetAspect(float aspect) => _windowAspect = aspect;
+        public float GetAspect() => _windowAspect;
         public Language CurrentLanguage { get; private set; } = Language.English;
 
         public GameManager()
