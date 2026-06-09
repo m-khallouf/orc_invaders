@@ -19,7 +19,6 @@ namespace Orc_Invaders.Scenes
             _gameManager = gameManager;
             _player = new Player();
             _firstWave = new FirstWave(_player);
-
         }
 
         public void Update(float deltaTime, InputManager inputManager)
@@ -47,7 +46,6 @@ namespace Orc_Invaders.Scenes
 
         public void OnMouseClick(float xNormalized, float yNormalized)
         {
-            // TODO: Handle mouse clicks in game
             _player.Shoot();
         }
     }

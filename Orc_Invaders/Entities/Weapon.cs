@@ -9,12 +9,12 @@ namespace Orc_Invaders.Entities
         public Box2 bounds;
         private readonly Texture2D _texture;
         private const float gravity = 0.5f;
-        private const float bulletSpeed = 2f;
+        private const float bulletSpeed = 1f;
         public BoxCollider CollisionShape { get; private set; }
         public bool IsOutOfBounds => bounds.Max.Y > 1f || bounds.Min.Y < -1f;
         public Weapon(Vector2 position, float size)
         {
-            _texture = EmbeddedResource.LoadTexture("Sword.png");
+            _texture = EmbeddedResource.LoadTexture("sword.png");
             bounds = new Box2(position.X - size, position.Y - size,
                               position.X + size, position.Y + size);
             Vector2 center = bounds.Center;

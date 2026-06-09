@@ -11,7 +11,7 @@ namespace Orc_Invaders.Entities
         private readonly Texture2D _playerTexture;
         private readonly List<Weapon> _bullets = new();
         private float _shootCooldown = 0f;
-        private const float ShootCooldownTime = 1f;
+        private const float ShootCooldownTime = 1.5f;
         private const float BulletSize = 0.03f;
         public BoxCollider CollisionShape { get; private set; }
         public bool IsDead { get; private set; } = false;
@@ -21,7 +21,7 @@ namespace Orc_Invaders.Entities
         public Player()
         {
             bounds = new Box2(-0.2f, -0.8f, 0.2f, -0.6f);
-            _playerTexture = EmbeddedResource.LoadTexture("gandalfStart.png");
+            _playerTexture = EmbeddedResource.LoadTexture("gandalf.png");
             Vector2 center = bounds.Center;
             Vector2 halfSize = (bounds.Max - bounds.Min);
             CollisionShape = new BoxCollider { Center = center, HalfSize = halfSize, Rotation = 0f };

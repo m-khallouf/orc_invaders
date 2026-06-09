@@ -6,6 +6,7 @@ namespace Orc_Invaders.Entities
 {
     internal class FirstWave
     {
+
         private readonly List<Enemy> _enemies = new();
         private readonly List<Weapon> _weapons = new();
         private Player _player;
@@ -28,13 +29,14 @@ namespace Orc_Invaders.Entities
 
         public FirstWave(Player player)
         {
-            _enemyTexture = EmbeddedResource.LoadTexture("orcStart.png");
+            _enemyTexture = EmbeddedResource.LoadTexture("orc.png");
             _enemyWeapon = EmbeddedResource.LoadTexture("sword.png");
-            _playerTexture = EmbeddedResource.LoadTexture("gandalfStart.png");
+            _playerTexture = EmbeddedResource.LoadTexture("gandalf.png");
 
             _player = player;
 
-            Enemy.CreateWave(_enemies, 3, -0.9f, 0.1f, 0.8f, 0.1f);
+            Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f);
+            Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.6f, 0.1f);
         }
 
         public void Update(float deltaTime)
