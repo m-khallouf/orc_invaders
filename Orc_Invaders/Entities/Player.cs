@@ -41,7 +41,7 @@ namespace Orc_Invaders.Entities
         {
             if (_shootCooldown <= 1f)
             {
-                _bullets.Add(new Weapon(bounds.Center, BulletSize));
+                _bullets.Add(new Weapon(bounds.Center, BulletSize, "orbit.png"));
                 _shootCooldown = ShootCooldownTime;
             }
         }

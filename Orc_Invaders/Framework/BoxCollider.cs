@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using OpenTK.Mathematics;
 
 namespace Orc_Invaders.Framework
@@ -14,16 +11,9 @@ namespace Orc_Invaders.Framework
         public bool Intersects(ICollisionShape other) =>
             other switch
             {
-                CircleCollider circle => BoxCircle(this, circle),
                 BoxCollider box => BoxBox(this, box),
                 _ => false
             };
-
-        private static bool BoxCircle(BoxCollider box, CircleCollider circle)
-        {
-            // TODO: Implement box-circle collision
-            return false;
-        }
 
         private static bool BoxBox(BoxCollider first, BoxCollider second)
         {

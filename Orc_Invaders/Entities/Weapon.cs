@@ -14,9 +14,9 @@ namespace Orc_Invaders.Entities
         private const float gravity = 0.5f;
         private const float bulletSpeed = 1f;
         public BoxCollider CollisionShape { get; private set; }
-        public Weapon(Vector2 position, float size)
+        public Weapon(Vector2 position, float size, string textureName = "sword.png")
         {
-            _texture = EmbeddedResource.LoadTexture("sword.png");
+            _texture = EmbeddedResource.LoadTexture(textureName);
             bounds = new Box2(position.X - size, position.Y - size,
                               position.X + size, position.Y + size);
             Vector2 center = bounds.Center;
