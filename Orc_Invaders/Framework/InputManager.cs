@@ -32,11 +32,6 @@ namespace Orc_Invaders.Framework
             }
         }
 
-        public void Unregister()
-        {
-            _window.MouseDown -= OnMouseDown;
-        }
-
         public Vector2 GetMovementVector()
         {
             var keyboard = _window.KeyboardState;

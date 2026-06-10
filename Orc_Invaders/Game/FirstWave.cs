@@ -12,7 +12,6 @@ namespace Orc_Invaders.Entities
         private Player _player;
 
         private float _timer = 0f;
-        private bool _weaponsSpawned = false;
 
         private const float WeaponSpawnDelay = 2f;
         private const float WeaponSize = 0.05f;
@@ -20,18 +19,11 @@ namespace Orc_Invaders.Entities
         private readonly Texture2D _enemyTexture;
         private readonly Texture2D _enemyWeapon;
 
-        private readonly Texture2D _playerTexture;
-
-
-
-        private Box2 _playerBounds;
-
 
         public FirstWave(Player player)
         {
             _enemyTexture = EmbeddedResource.LoadTexture("orc.png");
-            _enemyWeapon = EmbeddedResource.LoadTexture("sword.png");
-            _playerTexture = EmbeddedResource.LoadTexture("gandalf.png");
+            _enemyWeapon = EmbeddedResource.LoadTexture("saruman.png");
 
             _player = player;
 

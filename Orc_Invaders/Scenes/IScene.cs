@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Orc_Invaders.Scenes
+﻿namespace Orc_Invaders.Scenes
 {
     internal interface IScene
     {
