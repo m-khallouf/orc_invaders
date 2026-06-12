@@ -16,7 +16,10 @@ public static class Draw
 	{
 		//Use the texture of the sprite for drawing
 		GL.BindTexture(TextureTarget.Texture2D, texture.Handle);
-		Rectangle(bounds, texCoord);
+        GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)OpenTK.Graphics.OpenGL.TextureMinFilter.Nearest);
+        GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)OpenTK.Graphics.OpenGL.TextureMinFilter.Nearest);
+
+        Rectangle(bounds, texCoord);
 	}
 
 
