@@ -78,12 +78,24 @@ namespace Orc_Invaders.Entities
 
         public static void CreateWave(List<Enemy> list, int count, float startX, float endX, float y, float size, EnemyType type = EnemyType.Orc)
         {
+            if (count == 1)
+            {
+                float centerX = (startX + endX) / 2f;
+                list.Add(new Enemy(new Vector2(centerX, y), new Vector2(centerX + 0.5f, y), size, type));
+                return;
+            }
+
+            float spacing = (endX - startX) / (count - 1);
+
             for (int i = 0; i < count; i++)
             {
-                // We offset each enemy slightly so they aren't all on top of each other
-                float xOffset = i * 0.4f;
-                Vector2 start = new(startX + xOffset, y);
-                Vector2 end = new(endX + xOffset, y);
+                float currentX = startX + (i * spacing);
+
+                Vector2 start = new(currentX, y);
+
+                // Define how far right they should march from their initial spot (e.g., +0.4f)
+                float patrolDistance = 0.4f;
+                Vector2 end = new(currentX + patrolDistance, y);
 
                 list.Add(new Enemy(start, end, size, type));
             }
