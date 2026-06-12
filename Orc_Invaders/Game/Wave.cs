@@ -40,11 +40,11 @@ namespace Orc_Invaders.Entities
         private const uint FontColumns = 8;
         private const uint FontRows = 12;
         private const float FontY = 0.3f;
-        private const float FontX = 1f;
+        private const float FontX = 0.3f;
         private const float FontScale = 0.1f;
 
         private readonly Button _gearButton;
-        private readonly Box2 _gearButtonBounds = new(0.50f, 0.40f, 1.35f, 1.35f);
+        private readonly Box2 _gearButtonBounds = new(1f, 1f, 0.85f, 0.75f);
 
         private readonly Button _retryButton;
         private readonly Button _quitButton;
@@ -59,9 +59,6 @@ namespace Orc_Invaders.Entities
         // Keep player visible if paused or in action phases
         public bool ShowPlayer => _state >= WaveState.PlayerEntrance || _waveNumber > 1 || _state == WaveState.Paused;
 
-        private readonly Texture2D _healthLeafFull;
-        private readonly Texture2D _healthLeafEmpty;
-
         public Wave(Player player, int waveNumber)
         {
             _enemyWeapon = EmbeddedResource.LoadTexture("sword.png");
@@ -73,18 +70,14 @@ namespace Orc_Invaders.Entities
             _retryButton = new Button("restart.png", _retryButtonBounds, null, null);
             _quitButton = new Button("quit.png", _quitButtonBounds, null, null);
 
-            _healthLeafFull = EmbeddedResource.LoadTexture("healthLeafFull.png");
-            _healthLeafEmpty = EmbeddedResource.LoadTexture("healthLeafEmpty.png");
-
-
             if (waveNumber == 1)
             {
-                Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Orc);
+                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Orc);
             }
             else if (waveNumber == 2)
             {
-                Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
-                Enemy.CreateWave(_enemies, 6, -1.9f, 0.3f, 0.6f, 0.1f, Enemy.EnemyType.Orc);
+                //Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
+                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Orc);
             }
 
         }
