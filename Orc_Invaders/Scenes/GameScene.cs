@@ -9,23 +9,43 @@ namespace Orc_Invaders.Scenes
     internal class GameScene : IScene
     {
         private readonly Player _player;
-        private readonly FirstWave _firstWave;
+        private Wave _currentWave;
         private readonly GameManager _gameManager;
 
+        private int _currentWaveNumber = 1;
         private readonly Box2 _fullTextureSource = new(0f, 0f, 1f, 1f);
 
         public GameScene(GameManager gameManager)
         {
             _gameManager = gameManager;
             _player = new Player();
-            _firstWave = new FirstWave(_player);
+
+            _currentWave = new Wave(_player, _currentWaveNumber);
         }
 
         public void Update(float deltaTime, InputManager inputManager)
         {
-            _player.Update(inputManager, deltaTime);
+            if (!_currentWave.IsPaused)
+            {
+                _player.Update(inputManager, deltaTime);
+            }
+            _currentWave.Update(deltaTime);
 
-            _firstWave.Update(deltaTime);
+
+            if (_currentWave.IsCleared)
+            {
+                _currentWaveNumber++;
+
+
+                if (_currentWaveNumber <= 2)
+                {
+                    _currentWave = new Wave(_player, _currentWaveNumber);
+                }
+                else
+                {
+                    _gameManager.SwitchScene(new MenuScene(_gameManager));
+                }
+            }
 
             if (_player.IsDead)
             {
@@ -36,17 +56,13 @@ namespace Orc_Invaders.Scenes
         public void Render()
         {
             GL.ClearColor(Color4.CornflowerBlue);
-            float aspect = _gameManager.GetAspect();
-            var aspectScale = Zenseless.OpenTK.Transformation2d.Scale(1f / aspect, 1f);
-            GL.LoadMatrix(ref aspectScale);
-            _firstWave.Render(_fullTextureSource);
-            var identity = Matrix4.Identity;
-            GL.LoadMatrix(ref identity);
+            _currentWave.Render(_fullTextureSource);
         }
 
         public void OnMouseClick(float xNormalized, float yNormalized)
         {
             _player.Shoot();
+            _currentWave.OnMouseClick(new Vector2(xNormalized, yNormalized), _gameManager, this);
         }
     }
 }
