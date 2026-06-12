@@ -9,11 +9,6 @@ namespace Orc_Invaders.Scenes
 {
     internal class MenuScene : IScene
     {
-        // Constants for Layout 
-        private const float PlayButtonWidth = 0.38f;
-        private const float PlayButtonHeight = 0.35f;
-        private const float PlayButtonYOffset = -0.1f;
-
         private const float TitleYPos = 0.5f;
         private const float TitleFontSize = 0.05f;
 
@@ -27,12 +22,7 @@ namespace Orc_Invaders.Scenes
 
         private readonly Box2 _fullScreenBounds = new(-1f, -1f, 1f, 1f);
         private readonly Box2 _fullTextureSource = new(0f, 0f, 1f, 1f);
-        private readonly Box2 _playButtonBounds = new(
-            -PlayButtonWidth / 2f,
-            PlayButtonYOffset,
-            PlayButtonWidth / 2f,
-            PlayButtonYOffset + PlayButtonHeight
-        );
+        private readonly Box2 _playButtonBounds = new(-0.25f, -0.1f, 0.25f, 0.1f);
 
         private readonly Font _font;
         private MenuSceneStrings _currentStrings;
@@ -47,7 +37,7 @@ namespace Orc_Invaders.Scenes
             _font = new Font(EmbeddedResource.LoadTexture("ascii.png"), FontColumns, FontRows);
 
             const float buttonTextSize = 0.045f;
-            _playButton = new Button("normal_button.png", _playButtonBounds, _font, "PLAY", textSize: buttonTextSize);
+            _playButton = new Button("play.png", _playButtonBounds, _font, textSize: buttonTextSize);
 
             var langButtonBounds = new Box2(0.80f, 0.80f, 0.92f, 0.98f);
             var englishButtonBounds = new Box2(0.58f, 0.70f, 0.98f, 0.78f);
