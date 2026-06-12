@@ -1,10 +1,13 @@
-﻿using OpenTK.Mathematics;
+﻿using Framework;
+using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
+using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Entities
 {
     internal class Enemy
     {
+        public Texture2D enemyTexture;
         public Box2 bounds;
         public Vector2 StartPos;
         public Vector2 EndPos;
@@ -13,22 +16,67 @@ namespace Orc_Invaders.Entities
 
         private bool _movingToEnd = true;
 
+        public enum EnemyType
+        {
+            Orc,
+            Saruman,
+            Sauron
+        }
 
-        public Enemy(Vector2 start, Vector2 end, float size)
+        public EnemyType Type { get; private set; }
+        public int MaxHealth { get; private set; }
+        public int CurrentHealth { get; private set; }
+        public bool IsDead => CurrentHealth <= 0;
+
+        public Enemy(Vector2 start, Vector2 end, float size, EnemyType type = EnemyType.Orc)
         {
             StartPos = start;
             EndPos = end;
             Size = size;
-            // Start the enemy at the StartPos
+
             bounds = new Box2(start.X - size, start.Y - size, start.X + size, start.Y + size);
 
             // Initialize collision shape
             Vector2 center = bounds.Center;
             Vector2 halfSize = new Vector2(size, size);
             CollisionShape = new BoxCollider { Center = center, HalfSize = halfSize, Rotation = 0f };
+
+            InitializeType(type);
         }
 
-        public static void CreateWave(List<Enemy> list, int count, float startX, float endX, float y, float size)
+        private void InitializeType(EnemyType type)
+        {
+            Type = type;
+            switch (type)
+            {
+                case EnemyType.Orc:
+                    MaxHealth = 1;
+                    enemyTexture = EmbeddedResource.LoadTexture("orc.png");
+                    break;
+                case EnemyType.Saruman:
+                    MaxHealth = 5;
+                    enemyTexture = EmbeddedResource.LoadTexture("orc.png");
+                    break;
+                case EnemyType.Sauron:
+                    MaxHealth = 10;
+                    enemyTexture = EmbeddedResource.LoadTexture("orc.png");
+                    break;
+                default:
+                    MaxHealth = 1;
+                    break;
+            }
+            CurrentHealth = MaxHealth;
+        }
+
+        public void TakeDamage(int damageAmout)
+        {
+            if (IsDead) return;
+
+            CurrentHealth -= damageAmout;
+            if (CurrentHealth < 0) CurrentHealth = 0;
+        }
+
+        public static void CreateWave(List<Enemy> list, int count, float startX, float endX, float y, float size, EnemyType type = EnemyType.Orc)
         {
             for (int i = 0; i < count; i++)
             {
@@ -37,7 +85,7 @@ namespace Orc_Invaders.Entities
                 Vector2 start = new(startX + xOffset, y);
                 Vector2 end = new(endX + xOffset, y);
 
-                list.Add(new Enemy(start, end, size));
+                list.Add(new Enemy(start, end, size, type));
             }
         }
 
