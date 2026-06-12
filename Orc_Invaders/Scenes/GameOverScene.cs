@@ -19,10 +19,10 @@ namespace Orc_Invaders.Scenes
         private readonly Box2 _fullTextureSource = new(0f, 0f, 1f, 1f);
         private readonly Box2 _fullScreenBounds = new(-1f, -1f, 1f, 1f);
 
-        private float _gameOverTextX;
-        private float _gameOverTextY = 0.3f;
-        private float _pressAnyKeyTextX;
-        private float _pressAnyKeyTextY = -0.3f;
+        private readonly float _gameOverTextX;
+        private readonly float _gameOverTextY = 0.3f;
+        private readonly float _pressAnyKeyTextX;
+        private readonly float _pressAnyKeyTextY = -0.3f;
 
         private float _keyPressDelay = 0f;
         private const float MinKeyPressDelay = 0.5f; // Prevent immediate return to menu
@@ -30,7 +30,7 @@ namespace Orc_Invaders.Scenes
         public GameOverScene(GameManager gameManager)
         {
             _gameManager = gameManager;
-            _background = EmbeddedResource.LoadTexture("background.png");
+            _background = EmbeddedResource.LoadTexture("gameover.png");
             _font = new Font(EmbeddedResource.LoadTexture("ascii.png"), FontColumns, FontRows);
 
             // Center the "GAME OVER" text
