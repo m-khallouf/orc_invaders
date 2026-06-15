@@ -37,7 +37,7 @@ namespace Orc_Invaders.Scenes
                 _currentWaveNumber++;
 
 
-                if (_currentWaveNumber <= 2)
+                if (_currentWaveNumber <= 3)
                 {
                     _currentWave = new Wave(_player, _currentWaveNumber);
                 }

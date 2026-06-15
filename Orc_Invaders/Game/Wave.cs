@@ -1,7 +1,6 @@
 ﻿using Framework;
 using OpenTK.Graphics.OpenGL; // Added for drawing the pause overlay color
 using OpenTK.Mathematics;
-using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
 using Orc_Invaders.Scenes;
 using Orc_Invaders.UI;
@@ -77,7 +76,14 @@ namespace Orc_Invaders.Entities
             else if (waveNumber == 2)
             {
                 //Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
-                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Orc);
+                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
+                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.6f, 0.1f, Enemy.EnemyType.Orc);
+                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.4f, 0.1f, Enemy.EnemyType.Orc);
+            }
+            else if (waveNumber == 3)
+            {
+                //Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
+                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Sauron);
             }
 
         }
