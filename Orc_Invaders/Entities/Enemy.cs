@@ -51,15 +51,15 @@ namespace Orc_Invaders.Entities
             {
                 case EnemyType.Orc:
                     MaxHealth = 1;
-                    enemyTexture = EmbeddedResource.LoadTexture("orc.png");
+                    enemyTexture = EmbeddedResource.LoadTexture("Orc.png");
                     break;
                 case EnemyType.Saruman:
                     MaxHealth = 5;
-                    enemyTexture = EmbeddedResource.LoadTexture("orc.png");
+                    enemyTexture = EmbeddedResource.LoadTexture("Saruman.png");
                     break;
                 case EnemyType.Sauron:
                     MaxHealth = 10;
-                    enemyTexture = EmbeddedResource.LoadTexture("orc.png");
+                    enemyTexture = EmbeddedResource.LoadTexture("Sauron.png");
                     break;
                 default:
                     MaxHealth = 1;
