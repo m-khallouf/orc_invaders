@@ -4,7 +4,6 @@ using OpenTK.Mathematics;
 using Orc_Invaders.Game;
 using Orc_Invaders.Scenes;
 using Orc_Invaders.UI;
-using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Entities
 {
@@ -31,10 +30,10 @@ namespace Orc_Invaders.Entities
         private readonly int _waveNumber;
 
         private float _timer = 0f;
+        private float _sauronTimer = 0f;
         private const float WeaponSpawnDelay = 2f;
+        private const float SauronWeaponSpawnDelay = 0.5f;
         private const float WeaponSize = 0.05f;
-        private readonly Texture2D _enemyWeapon;
-
         private readonly Font _font;
         private const uint FontColumns = 8;
         private const uint FontRows = 12;
@@ -60,7 +59,6 @@ namespace Orc_Invaders.Entities
 
         public Wave(Player player, int waveNumber)
         {
-            _enemyWeapon = EmbeddedResource.LoadTexture("sword.png");
             _player = player;
             _waveNumber = waveNumber;
             _font = new Font(EmbeddedResource.LoadTexture("ascii.png"), FontColumns, FontRows);
@@ -71,19 +69,17 @@ namespace Orc_Invaders.Entities
 
             if (waveNumber == 1)
             {
-                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Orc);
+                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.8f, 0.08f, Enemy.EnemyType.Orc);
             }
             else if (waveNumber == 2)
             {
-                //Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
-                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
-                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.6f, 0.1f, Enemy.EnemyType.Orc);
-                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.4f, 0.1f, Enemy.EnemyType.Orc);
+                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.13f, Enemy.EnemyType.Saruman);
+                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.5f, 0.08f, Enemy.EnemyType.Orc);
+                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.3f, 0.08f, Enemy.EnemyType.Orc);
             }
             else if (waveNumber == 3)
             {
-                //Enemy.CreateWave(_enemies, 5, -1.9f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Saruman);
-                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.1f, Enemy.EnemyType.Sauron);
+                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.15f, Enemy.EnemyType.Sauron);
             }
 
         }
@@ -162,9 +158,10 @@ namespace Orc_Invaders.Entities
         private void ExecuteStandardGameplay(float deltaTime)
         {
             _timer += deltaTime;
+            _sauronTimer += deltaTime;
 
             foreach (var enemy in _enemies)
-                enemy.UpdateAnimation(deltaTime, speed: 0.3f);
+                enemy.UpdateAnimation(deltaTime, speed: enemy.Type == Enemy.EnemyType.Sauron ? 0.7f : 0.3f);
 
             foreach (var enemy in _enemies)
             {
@@ -175,8 +172,28 @@ namespace Orc_Invaders.Entities
             if (_timer >= WeaponSpawnDelay)
             {
                 foreach (var enemy in _enemies)
-                    _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize));
+                {
+                    if (enemy.Type == Enemy.EnemyType.Sauron) continue;
+                    string weaponTexture = enemy.Type switch
+                    {
+                        Enemy.EnemyType.Saruman => "orbitSaruman.png",
+                        Enemy.EnemyType.Sauron => "eyeSauron.png",
+                        Enemy.EnemyType.Orc => "sword.png",
+
+                    };
+                    _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize, weaponTexture));
+                }
                 _timer = 0f;
+            }
+
+            if (_sauronTimer >= SauronWeaponSpawnDelay)
+            {
+                foreach (var enemy in _enemies)
+                {
+                    if (enemy.Type != Enemy.EnemyType.Sauron) continue;
+                    _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize, "eyeSauron.png"));
+                }
+                _sauronTimer = 0f;
             }
 
             _weapons.RemoveAll(w => w.IsOutOfBounds);
@@ -220,7 +237,7 @@ namespace Orc_Invaders.Entities
                     Draw.Sprite(enemy.enemyTexture, enemy.bounds, texSource);
 
                 foreach (var weapon in _weapons)
-                    Draw.Sprite(_enemyWeapon, weapon.bounds, texSource);
+                    weapon.Render(texSource);
             }
 
             if (_state == WaveState.IntroText)

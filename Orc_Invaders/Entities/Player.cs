@@ -65,7 +65,7 @@ namespace Orc_Invaders.Entities
         {
             if (_shootCooldown <= 0f)
             {
-                _bullets.Add(new Weapon(bounds.Center, BulletSize, "orbit.png"));
+                _bullets.Add(new Weapon(bounds.Center, BulletSize, "orbitGandalf.png"));
                 _shootCooldown = ShootCooldownTime;
                 _shootAnimation.Play();
             }
