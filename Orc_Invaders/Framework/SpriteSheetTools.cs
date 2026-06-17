@@ -1,8 +1,7 @@
 ﻿using OpenTK.Mathematics;
-using System.Collections.Generic;
 using System.Text;
 
-namespace Framework;
+namespace Orc_Invaders.Framework;
 
 public static class SpriteSheetTools
 {

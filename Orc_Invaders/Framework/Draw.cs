@@ -2,7 +2,7 @@
 using OpenTK.Mathematics;
 using Zenseless.OpenTK;
 
-namespace Framework;
+namespace Orc_Invaders.Framework;
 
 public static class Draw
 {

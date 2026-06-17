@@ -55,5 +55,10 @@ namespace Orc_Invaders.Framework
         {
             return _window.KeyboardState.IsKeyDown(key);
         }
+
+        public bool IsAnyKeyPressed()
+        {
+            return _window.KeyboardState.IsAnyKeyDown;
+        }
     }
 }

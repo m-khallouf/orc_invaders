@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using Zenseless.OpenTK;
 
-namespace Framework;
+namespace Orc_Invaders.Framework;
 
 /// <summary>
 /// Singleton class that handles embedded resource loading <seealso cref="https://go.microsoft.com/fwlink/?LinkId=204554"/>

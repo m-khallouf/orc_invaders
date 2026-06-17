@@ -1,5 +1,4 @@
-﻿using Framework;
-using OpenTK.Mathematics;
+﻿using OpenTK.Mathematics;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 using Orc_Invaders.Framework;
 using Zenseless.OpenTK;

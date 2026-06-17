@@ -7,7 +7,7 @@ using System.Diagnostics;
 using System.Reflection;
 using Zenseless.OpenTK;
 
-namespace Framework;
+namespace Orc_Invaders.Framework;
 
 public static class ExampleWindow
 {

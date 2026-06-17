@@ -1,6 +1,6 @@
 ﻿using OpenTK.Mathematics;
 
-namespace Framework
+namespace Orc_Invaders.Framework
 {
     public class SpriteAnimator
     {
