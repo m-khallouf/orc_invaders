@@ -1,55 +1,48 @@
-﻿using Framework;
-using OpenTK.Graphics.OpenGL; // Added for drawing the pause overlay color
+﻿using Orc_Invaders.Framework;
+using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
-using Orc_Invaders.Game;
 using Orc_Invaders.Scenes;
 using Orc_Invaders.UI;
+using Orc_Invaders.Entities;
 
-namespace Orc_Invaders.Entities
+namespace Orc_Invaders.Game
 {
     internal class Wave
     {
-        public enum WaveState
-        {
-            IntroText,
-            PlayerEntrance,
-            Playing,
-            Paused
-        }
+        private readonly GameManager _gameManager;
+        private readonly InputManager _inputManager;
+        public enum WaveState { IntroText, PlayerEntrance, Playing, Paused }
 
         private WaveState _state = WaveState.IntroText;
         private WaveState _previousState;
+
+        // timers & settings
         private float _introTimer = 0f;
+        private float _timer = 0f;
+        private float _sauronTimer = 0f;
 
         private const float IntroTextDuration = 3.0f;
         private const float PlayerPreparationDuration = 1.5f;
-
-        private readonly List<Enemy> _enemies = new();
-        private readonly List<Weapon> _weapons = new();
-        private readonly Player _player;
-        private readonly int _waveNumber;
-
-        private float _timer = 0f;
-        private float _sauronTimer = 0f;
         private const float WeaponSpawnDelay = 2f;
         private const float SauronWeaponSpawnDelay = 0.5f;
+
+        private readonly List<Enemy> _enemies = [];
+        private readonly List<Weapon> _weapons = [];
+        private readonly Player _player;
+        private readonly int _waveNumber;
+        
         private const float WeaponSize = 0.05f;
         private readonly Font _font;
-        private const uint FontColumns = 8;
-        private const uint FontRows = 12;
-        private const float FontY = 0.3f;
-        private const float FontX = 0.3f;
-        private const float FontScale = 0.1f;
 
         private readonly Button _gearButton;
-        private readonly Box2 _gearButtonBounds = new(1f, 1f, 0.85f, 0.75f);
+        private Box2 _gearButtonBounds = new(0.82f, 0.82f, 0.95f, 0.95f);
 
         private readonly Button _retryButton;
         private readonly Button _quitButton;
         private readonly Box2 _retryButtonBounds = new(-0.20f, -0.25f, 0.20f, -0.05f);
         private readonly Box2 _quitButtonBounds = new(-0.20f, -0.48f, 0.20f, -0.28f);
 
-        private readonly Box2 _fullScreenBounds = new(-2f, -1f, 2f, 1f);
+        private readonly Box2 _fullScreenBounds = new(-1f, -1f, 1f, 1f);
 
         public bool IsCleared => _state == WaveState.Playing && _enemies.Count == 0;
         public bool IsPaused => _state == WaveState.Paused; // Expose pause state to your GameScene if needed
@@ -57,55 +50,55 @@ namespace Orc_Invaders.Entities
         // Keep player visible if paused or in action phases
         public bool ShowPlayer => _state >= WaveState.PlayerEntrance || _waveNumber > 1 || _state == WaveState.Paused;
 
-        public Wave(Player player, int waveNumber)
+        public Wave(Player player, int waveNumber, GameManager gameManager, InputManager inputManager)
         {
             _player = player;
             _waveNumber = waveNumber;
-            _font = new Font(EmbeddedResource.LoadTexture("ascii.png"), FontColumns, FontRows);
+            _gameManager = gameManager;
+            _inputManager = inputManager;
+            _font = new Font(EmbeddedResource.LoadTexture("ascii.png"));
 
             _gearButton = new Button("gear.png", _gearButtonBounds, null, null);
             _retryButton = new Button("restart.png", _retryButtonBounds, null, null);
             _quitButton = new Button("quit.png", _quitButtonBounds, null, null);
 
-            if (waveNumber == 1)
-            {
-                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.8f, 0.08f, Enemy.EnemyType.Orc);
-            }
-            else if (waveNumber == 2)
-            {
-                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.13f, Enemy.EnemyType.Saruman);
-                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.5f, 0.08f, Enemy.EnemyType.Orc);
-                Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.3f, 0.08f, Enemy.EnemyType.Orc);
-            }
-            else if (waveNumber == 3)
-            {
-                Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.15f, Enemy.EnemyType.Sauron);
-            }
+            InitializeEnemies();
 
         }
 
-        // Call this from your GameScene's OnMouseClick event!
+        private void InitializeEnemies()
+        {
+            switch (_waveNumber)
+            {
+                case 1:
+                    Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.8f, 0.08f, Enemy.EnemyType.Orc);
+                    break;
+                case 2:
+                    Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.13f, Enemy.EnemyType.Saruman);
+                    Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.5f, 0.08f, Enemy.EnemyType.Orc);
+                    Enemy.CreateWave(_enemies, 5, -1f, 0.3f, 0.3f, 0.08f, Enemy.EnemyType.Orc);
+                    break;
+                case 3:
+                    Enemy.CreateWave(_enemies, 1, -1f, 0.3f, 0.8f, 0.15f, Enemy.EnemyType.Sauron);
+                    break;
+            }
+        }
+
         public void OnMouseClick(Vector2 mousePos, GameManager gameManager, GameScene currentScene)
         {
-            if (_gearButton.Contains(mousePos))
-            {
-                TogglePause();
-            }
+            // Adapt the mouse input to matching UI matrix space ---
+            // The matrix scales rendering down, so we divide our mouse coordinates 
+            // to map them to the expanded spatial boundaries.
+            Vector2 uiMousePos = new Vector2(mousePos.X / gameManager.InvAspectRatio, mousePos.Y);
+
+            if (_gearButton.Contains(uiMousePos)) TogglePause();
 
             if (_state == WaveState.Paused)
             {
-                if (_retryButton.Contains(mousePos))
-                {
-                    // Restart the current wave by reinitializing it
-                    gameManager.SwitchScene(new GameScene(gameManager));
-                    return;
-                }
-                if (_quitButton.Contains(mousePos))
-                {
-                    // Quit to main menu or exit game
-                    gameManager.SwitchScene(new MenuScene(gameManager));
-                    return;
-                }
+                // Keep using uiMousePos here if your retry/quit buttons 
+                // end up dynamically scaled via the dynamic rightEdge values later.
+                if (_retryButton.Contains(uiMousePos)) gameManager.SwitchScene(new GameScene(gameManager, _inputManager));
+                if (_quitButton.Contains(uiMousePos)) gameManager.SwitchScene(new MenuScene(gameManager));
             }
         }
 
@@ -113,12 +106,10 @@ namespace Orc_Invaders.Entities
         {
             if (_state == WaveState.Paused)
             {
-                // Resume the game back to whatever it was doing
                 _state = _previousState;
             }
             else
             {
-                // Pause the game and remember current action state
                 _previousState = _state;
                 _state = WaveState.Paused;
             }
@@ -126,32 +117,33 @@ namespace Orc_Invaders.Entities
 
         public void Update(float deltaTime)
         {
-            // --- STATE MACHINE ROUTING ---
             switch (_state)
             {
                 case WaveState.Paused:
-                    return; // Completely freezes updates, animations, physics, and gameplay timers
+                    return;
 
                 case WaveState.IntroText:
-                    _introTimer += deltaTime;
-                    if (_introTimer >= IntroTextDuration)
-                    {
-                        _state = WaveState.PlayerEntrance;
-                        _introTimer = 0f;
-                    }
-                    return;
-
                 case WaveState.PlayerEntrance:
-                    _introTimer += deltaTime;
-                    if (_introTimer >= PlayerPreparationDuration)
-                    {
-                        _state = WaveState.Playing;
-                    }
-                    return;
+                    HandleIntroPhases(deltaTime);
+                    break;
 
                 case WaveState.Playing:
                     ExecuteStandardGameplay(deltaTime);
                     break;
+            }
+        }
+
+        private void HandleIntroPhases(float deltaTime)
+        {
+            _introTimer += deltaTime;
+            if (_state == WaveState.IntroText && _introTimer >= IntroTextDuration)
+            {
+                _state = WaveState.PlayerEntrance;
+                _introTimer = 0f;
+            }
+            else if (_state == WaveState.PlayerEntrance && _introTimer >= PlayerPreparationDuration)
+            {
+                _state = WaveState.Playing;
             }
         }
 
@@ -160,28 +152,32 @@ namespace Orc_Invaders.Entities
             _timer += deltaTime;
             _sauronTimer += deltaTime;
 
+            UpdateEntities(deltaTime);
+            HandleSpawning();
+            HandleCollisions();
+
+            _enemies.RemoveAll(e => e.IsDead);
+        }
+
+        private void UpdateEntities(float deltaTime)
+        {
             foreach (var enemy in _enemies)
                 enemy.UpdateAnimation(deltaTime, speed: enemy.Type == Enemy.EnemyType.Sauron ? 0.7f : 0.3f);
 
-            foreach (var enemy in _enemies)
-            {
-                if (enemy.CollisionShape.Intersects(_player.CollisionShape))
-                    _player.TakeDamage();
-            }
+            _weapons.RemoveAll(w => w.IsOutOfBounds);
+            foreach (var weapon in _weapons)
+                weapon.Fall(deltaTime);
+        }
 
+        private void HandleSpawning()
+        {
             if (_timer >= WeaponSpawnDelay)
             {
                 foreach (var enemy in _enemies)
                 {
                     if (enemy.Type == Enemy.EnemyType.Sauron) continue;
-                    string weaponTexture = enemy.Type switch
-                    {
-                        Enemy.EnemyType.Saruman => "orbitSaruman.png",
-                        Enemy.EnemyType.Sauron => "eyeSauron.png",
-                        Enemy.EnemyType.Orc => "sword.png",
-
-                    };
-                    _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize, weaponTexture));
+                    string tex = enemy.Type == Enemy.EnemyType.Saruman ? "orbitSaruman.png" : "sword.png";
+                    _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize, tex));
                 }
                 _timer = 0f;
             }
@@ -195,17 +191,23 @@ namespace Orc_Invaders.Entities
                 }
                 _sauronTimer = 0f;
             }
+        }
 
-            _weapons.RemoveAll(w => w.IsOutOfBounds);
-            foreach (var weapon in _weapons)
-                weapon.Fall(deltaTime);
-
-            foreach (var weapon in _weapons)
+        private void HandleCollisions()
+        {
+            // Enemy vs Player
+            foreach (var enemy in _enemies)
             {
-                if (weapon.CollisionShape.Intersects(_player.CollisionShape))
-                    _player.TakeDamage();
+                if (enemy.CollisionShape.Intersects(_player.CollisionShape)) _player.TakeDamage();
             }
 
+            // Weapon vs Player
+            foreach (var weapon in _weapons)
+            {
+                if (weapon.CollisionShape.Intersects(_player.CollisionShape)) _player.TakeDamage();
+            }
+
+            // Player Bullets vs Enemies
             foreach (var bullet in _player.Bullets)
             {
                 if (!bullet.IsActive) continue;
@@ -220,17 +222,50 @@ namespace Orc_Invaders.Entities
                     }
                 }
             }
-            _enemies.RemoveAll(e => e.IsDead);
         }
 
         public void Render(Box2 texSource)
         {
-            // 1. Render game world objects under the camera's aspect scale
-            if (ShowPlayer)
-            {
-                _player.Render(texSource);
-            }
+            // Render gameplay objects (subject to world cameras and zoom scales)
+            if (ShowPlayer) _player.Render(texSource);
+            RenderGameplayEntities(texSource);
 
+            // switch to ui space (Aspect-corrected screen bounds)
+            GL.PushMatrix();     // Save game world matrix state (AspectMatrix)
+
+            // Load the UI matrix which applies aspect ratio correction, 
+            // but ignores game camera center and zoom!
+            var uiMat = _gameManager.UiMatrix;
+            GL.LoadMatrix(ref uiMat);
+
+            if (_state == WaveState.Paused) RenderPauseMenu();
+            if (_state == WaveState.IntroText) RenderIntroText();
+
+            // Since the Matrix handles aspect ratio globally now, 
+            // your button widths can match their heights perfectly!
+            float buttonHeight = 0.13f;
+            float buttonWidth = buttonHeight; // No manual aspect multiplication needed!
+
+            // Note: Since the X axis is now scaled down, the "visible screen edges" 
+            // extend past -1.0f and 1.0f. We divide our screen margin by InvAspectRatio 
+            // to find the true dynamic edge.
+            float rightEdge = 1.0f / _gameManager.InvAspectRatio;
+            float gearMaxX = rightEdge - 0.05f; // 0.05f padding from the real edge
+            float gearMinX = gearMaxX - buttonWidth;
+            float gearMaxY = 0.95f;
+            float gearMinY = gearMaxY - buttonHeight;
+
+            _gearButtonBounds = new Box2(gearMinX, gearMinY, gearMaxX, gearMaxY);
+            _gearButton.UpdateBounds(_gearButtonBounds);
+
+            _gearButton.DrawButton();
+            _player.HealthSystem.Render();
+
+            GL.PopMatrix();      // Restore game world matrix state
+        }
+
+        private void RenderGameplayEntities(Box2 texSource)
+        {
             if (_state == WaveState.Playing || (_state == WaveState.Paused && _previousState == WaveState.Playing))
             {
                 foreach (var enemy in _enemies)
@@ -239,39 +274,44 @@ namespace Orc_Invaders.Entities
                 foreach (var weapon in _weapons)
                     weapon.Render(texSource);
             }
+        }
 
-            if (_state == WaveState.IntroText)
-            {
-                string text = $"WAVE {_waveNumber}";
-                _font.Draw(text, FontX, FontY, FontScale);
-            }
+        private void RenderIntroText()
+        {
+            string text = $"WAVE {_waveNumber}";
+            float textSize = 0.1f;
 
-            if (_state == WaveState.Paused)
-            {
-                GL.Enable(EnableCap.Blend);
-                GL.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
-                GL.Color4(0f, 0f, 0f, 0.6f);
+            // The UiMatrix automatically prevents characters from looking wide.
+            float textWidth = Font.MeasureWidth(text, textSize);
 
-                GL.BindTexture(TextureTarget.Texture2D, 0);
-                Draw.Rectangle(_fullScreenBounds, new Box2(0, 0, 1, 1));
+            // Calculate the true visible right edge under the current aspect matrix
+            float rightEdge = 1.0f / _gameManager.InvAspectRatio;
 
-                GL.Color4(1f, 1f, 1f, 1f);
+            // Position it relative to that dynamic edge (e.g., 0.05f padding from the edge)
+            float xPosition = (rightEdge - 0.05f) - textWidth;
 
-                string pauseText = "GAME PAUSED";
-                string resumePrompt = "CLICK GEAR AGAIN TO RESUME";
+            _font.Render(text, x: xPosition, y: 0.3f, size: textSize);
+        }
 
-                float pWidth = Font.MeasureWidth(pauseText, 0.08f);
-                float rWidth = Font.MeasureWidth(resumePrompt, 0.04f);
+        private void RenderPauseMenu()
+        {
+            // Dim background
+            GL.Color4(0f, 0f, 0f, 0.6f);
+            GL.BindTexture(TextureTarget.Texture2D, 0);
+            Draw.Rectangle(_fullScreenBounds, new Box2(0, 0, 1, 1));
+            GL.Color4(1f, 1f, 1f, 1f); // Reset color mask
 
-                _font.Draw(pauseText, -pWidth / 2f, 0.2f, 0.08f);
-                _font.Draw(resumePrompt, -rWidth / 2f, 0f, 0.04f);
+            string pauseText = "GAME PAUSED";
+            string resumePrompt = "CLICK GEAR AGAIN TO RESUME";
 
-                _retryButton.DrawButton();
-                _quitButton.DrawButton();
-            }
+            float pWidth = Font.MeasureWidth(pauseText, size: 0.08f);
+            float rWidth = Font.MeasureWidth(resumePrompt, size: 0.04f);
 
-            _gearButton.DrawButton();
-            _player.HealthSystem.Render();
+            _font.Render(pauseText, -pWidth / 2f, 0.2f, 0.08f);
+            _font.Render(resumePrompt, -rWidth / 2f, 0f, 0.04f);
+
+            _retryButton.DrawButton();
+            _quitButton.DrawButton();
         }
     }
 }
