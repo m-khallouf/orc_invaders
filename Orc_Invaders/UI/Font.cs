@@ -1,12 +1,16 @@
-﻿using Framework;
+﻿using Orc_Invaders.Framework;
 using OpenTK.Graphics.OpenGL;
 using GLTextureMinFilter = OpenTK.Graphics.OpenGL.TextureMinFilter;
 using GLTextureMagFilter = OpenTK.Graphics.OpenGL.TextureMagFilter;
 using OpenTK.Mathematics;
 using Zenseless.OpenTK;
 
-internal readonly record struct Font(Texture2D Texture, uint CharacterColumns, uint CharacterRows)
+internal readonly record struct Font(Texture2D Texture)
 {
+    private const uint characterColumns = 8;
+    private const uint characterRows = 12;
+
+
     internal static float MeasureWidth(string text, float size)
     {
         return text.Length * size;
@@ -19,7 +23,7 @@ internal readonly record struct Font(Texture2D Texture, uint CharacterColumns, u
     /// <param name="x">The x coordinate of the left border of the first character.</param>
     /// <param name="y">The y coordinate of the bottom border of the first character.</param>
     /// <param name="size">The size in x and y direction of each character.</param>
-    internal readonly void Draw(string text, float x, float y, float size)
+    internal readonly void Render(string text, float x, float y, float size)
     {
         Texture.Bind();
         GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)GLTextureMinFilter.Nearest);
@@ -35,10 +39,10 @@ internal readonly record struct Font(Texture2D Texture, uint CharacterColumns, u
 
         foreach (var spriteId in SpriteSheetTools.StringToSpriteIds(text, firstCharacter))
         {
-            var texCoords = Framework.SpriteSheetTools.CalcTexCoords(spriteId, CharacterColumns, CharacterRows);
+            var texCoords = SpriteSheetTools.CalcTexCoords(spriteId, characterColumns, characterRows);
 
             // 1. Draw the character FIRST
-            Framework.Draw.Rectangle(rect, texCoords);
+            Draw.Rectangle(rect, texCoords);
 
             // 2. Move to the next position AFTER drawing
             rect.Translate(new Vector2(size, 0f));
