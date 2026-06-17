@@ -1,6 +1,7 @@
 ﻿using OpenTK.Mathematics;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 using Orc_Invaders.Framework;
+using Orc_Invaders.Game;
 using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Entities
@@ -10,7 +11,7 @@ namespace Orc_Invaders.Entities
         public Box2 bounds;
         public BoxCollider CollisionShape { get; private set; }
 
-        public Health HealthSystem { get; private set; } = new Health(maxHealth: 3, invincibilityDuration: 1.0f);
+        
         public bool IsDead => HealthSystem.IsDead;
         public IReadOnlyList<Weapon> Bullets => _bullets;
 
@@ -32,9 +33,13 @@ namespace Orc_Invaders.Entities
         private const float DefaultSpriteHeight = 56f; // Fallback if JSON fails
 
         public int Health = 3;
+        private readonly GameManager _gameManager;
+        public Health HealthSystem { get; private set; }
 
-        public Player()
+        public Player(GameManager gameManager)
         {
+            _gameManager = gameManager;
+            HealthSystem = new Health(Health, _gameManager, invincibilityDuration: 1.0f);
             _playerTexture = EmbeddedResource.LoadTexture("gandalfSpritesheet.png");
 
             var textureCoordinates = EmbeddedResource.LoadResource("sprites.json");
