@@ -1,4 +1,4 @@
-﻿using Framework;
+﻿using Orc_Invaders.Framework;
 using OpenTK.Mathematics;
 using Zenseless.OpenTK;
 
@@ -7,7 +7,7 @@ namespace Orc_Invaders.UI
     internal class Button
     {
         private readonly Texture2D _button;
-        private readonly Box2 _bounds;
+        private Box2 _bounds;
         private readonly Font? _font;
         private string? _text;
         private readonly Box2 _fullTextureSource = new(0f, 0f, 1f, 1f);
@@ -63,7 +63,21 @@ namespace Orc_Invaders.UI
             float textX = centerX - (totalWidth / 2f);
             float textY = centerY - (textSize / 2f);
 
-            _font.Value.Draw(_text!, textX, textY, textSize);
+            _font.Value.Render(_text!, textX, textY, textSize);
+        }
+
+        public void UpdateBounds(Box2 newBounds)
+        {
+            this._bounds = newBounds;
+        }
+
+        public void DrawButtonTextOnly()
+        {
+            // Bypasses Draw.Sprite entirely so no raw button textures are rendered!
+            if (_font.HasValue && !string.IsNullOrEmpty(_text))
+            {
+                DrawTextCentered();
+            }
         }
     }
 }
