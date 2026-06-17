@@ -1,5 +1,6 @@
 ﻿using Framework;
 using OpenTK.Mathematics;
+using OpenTK.Windowing.GraphicsLibraryFramework;
 using Orc_Invaders.Framework;
 using Zenseless.OpenTK;
 
@@ -54,6 +55,11 @@ namespace Orc_Invaders.Entities
             HandlePlayerMovement(inputManager, deltaTime);
             _shootAnimation.Update(deltaTime);
             UpdateCollisionShape();
+
+            if (inputManager.IsKeyPressed(Keys.Space))
+            {
+                Shoot();
+            }
 
             _shootCooldown -= deltaTime;
 

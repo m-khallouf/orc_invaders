@@ -61,7 +61,6 @@ namespace Orc_Invaders.Scenes
 
         public void OnMouseClick(float xNormalized, float yNormalized)
         {
-            _player.Shoot();
             _currentWave.OnMouseClick(new Vector2(xNormalized, yNormalized), _gameManager, this);
         }
     }
