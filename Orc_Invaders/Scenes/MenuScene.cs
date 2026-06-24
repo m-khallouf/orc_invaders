@@ -10,7 +10,6 @@ namespace Orc_Invaders.Scenes
         private readonly GameManager _gameManager;
         private readonly Button _playButton;
         private readonly Button _settingsButton;
-        private readonly LanguageUIManager _languageUIManager;
 
         private readonly Box2 _playButtonBounds = new(-0.25f, -0.15f, 0.25f, 0.05f);
         private readonly Box2 _settingsButtonBounds = new(-0.25f, -0.40f, 0.25f, -0.20f);

@@ -19,7 +19,7 @@ namespace Orc_Invaders.Scenes
         {
             _gameManager = gameManager;
             _inputManager = inputManager;
-            _player = new Player(_gameManager);
+            _player = new Player(_gameManager, _inputManager);
             _currentWave = new Wave(_player, _currentWaveNumber, _gameManager, _inputManager);
         }
 
