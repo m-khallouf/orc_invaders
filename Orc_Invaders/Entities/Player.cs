@@ -13,12 +13,12 @@ namespace Orc_Invaders.Entities
 
         
         public bool IsDead => HealthSystem.IsDead;
-        public IReadOnlyList<Weapon> Bullets => _bullets;
+        public IReadOnlyList<Projectile> Bullets => _bullets;
 
         private readonly Texture2D _playerTexture;
         private readonly SpriteAtlas _atlas;
-        private readonly AnimationController _shootAnimation;
-        private readonly List<Weapon> _bullets = new();
+        private readonly AnimationController _animationController;
+        private readonly List<Projectile> _bullets = new();
 
         private float _shootCooldown = 0f;
         private const float ShootCooldownTime = 0.5f;
@@ -34,19 +34,44 @@ namespace Orc_Invaders.Entities
 
         public int Health = 3;
         private readonly GameManager _gameManager;
+        private readonly InputManager _inputManager;
         public Health HealthSystem { get; private set; }
 
-        public Player(GameManager gameManager)
+        public enum PlayerState { Idle, Walk, Shoot }
+        public enum Direction { Down, Up, Left, Right }
+
+        private PlayerState _currentState = PlayerState.Idle;
+        private Direction _currentDirection = Direction.Down;
+        private bool _isShooting = false;
+
+        // Projectile Velocity Scalars
+        private const float BulletSpeed = 1.0f;
+
+        // Staff Offset Ratios (percentages of character width/height)
+        private const float StaffOffsetUpX = -0.15f;
+        private const float StaffOffsetUpY = 0.45f;
+
+        private const float StaffOffsetDownX = 0.35f;
+        private const float StaffOffsetDownY = -0.15f;
+
+        private const float StaffOffsetLeftX = -0.45f;
+        private const float StaffOffsetLeftY = 0.05f;
+
+        private const float StaffOffsetRightX = 0.45f;
+        private const float StaffOffsetRightY = 0.05f;
+
+        public Player(GameManager gameManager, InputManager inputManager)
         {
             _gameManager = gameManager;
+            _inputManager = inputManager;
             HealthSystem = new Health(Health, _gameManager, invincibilityDuration: 1.0f);
             _playerTexture = EmbeddedResource.LoadTexture("gandalfSpritesheet.png");
 
-            var textureCoordinates = EmbeddedResource.LoadResource("sprites.json");
+            var textureCoordinates = EmbeddedResource.LoadResource("gandalfWalkShootingCoordinates.json");
             var reader = new System.IO.StreamReader(textureCoordinates);
             _atlas = new SpriteAtlas(reader.ReadToEnd());
 
-            _shootAnimation = new AnimationController(frameDuration: 0.06f, totalFrames: 8);
+            _animationController = new AnimationController(frameDuration: 0.06f, totalFrames: 8);
 
             // Establish standard baseline sizing using sprite1
             InitializeBounds();
@@ -57,7 +82,7 @@ namespace Orc_Invaders.Entities
         public void Update(InputManager inputManager, float deltaTime)
         {
             HandlePlayerMovement(inputManager, deltaTime);
-            _shootAnimation.Update(deltaTime);
+            _animationController.Update(deltaTime);
             UpdateCollisionShape();
 
             if (inputManager.IsKeyPressed(Keys.Space))
@@ -67,6 +92,13 @@ namespace Orc_Invaders.Entities
 
             _shootCooldown -= deltaTime;
 
+            // Handle switching back to walking state once the shooting loop hits its final frame
+            if (_isShooting && _animationController.CurrentFrame == 7)
+            {
+                _isShooting = false;
+                _currentState = PlayerState.Walk;
+            }
+
             UpdateProjectiles(deltaTime);
             HealthSystem.Update(deltaTime);
         }
@@ -75,9 +107,38 @@ namespace Orc_Invaders.Entities
         {
             if (_shootCooldown <= 0f)
             {
-                _bullets.Add(new Weapon(bounds.Center, BulletSize, "orbitGandalf.png"));
+                // Determine dynamic velocity based on facing direction (using BulletSpeed scalar)
+                Vector2 bulletVelocity = _currentDirection switch
+                {
+                    Direction.Up => new Vector2(0f, BulletSpeed),
+                    Direction.Down => new Vector2(0f, -BulletSpeed),
+                    Direction.Left => new Vector2(-BulletSpeed, 0f),
+                    Direction.Right => new Vector2(BulletSpeed, 0f),
+                    _ => new Vector2(0f, BulletSpeed)
+                };
+
+                // Determine local offset vector relative to player center to locate the staff tip
+                float width = bounds.Max.X - bounds.Min.X;
+                float height = bounds.Max.Y - bounds.Min.Y;
+
+                Vector2 staffOffset = _currentDirection switch
+                {
+                    Direction.Up => new Vector2(width * StaffOffsetUpX, height * StaffOffsetUpY),
+                    Direction.Down => new Vector2(width * StaffOffsetDownX, height * StaffOffsetDownY),
+                    Direction.Left => new Vector2(width * StaffOffsetLeftX, height * StaffOffsetLeftY),
+                    Direction.Right => new Vector2(width * StaffOffsetRightX, height * StaffOffsetRightY),
+                    _ => Vector2.Zero
+                };
+
+                Vector2 spawnPosition = bounds.Center + staffOffset;
+
+                // Add the projectile at the calculated location
+                _bullets.Add(new Projectile(spawnPosition, BulletSize, bulletVelocity, "orbitGandalf.png"));
+
                 _shootCooldown = ShootCooldownTime;
-                _shootAnimation.Play();
+                _isShooting = true;
+                _currentState = PlayerState.Shoot;
+                _animationController.Play();
             }
         }
 
@@ -85,7 +146,7 @@ namespace Orc_Invaders.Entities
         {
             if (HealthSystem.ShouldBlink()) return;
 
-            string currentSpriteName = $"sprite{_shootAnimation.CurrentFrame + 1}";
+            string currentSpriteName = GetCurrentSpriteName();
 
             AdjustBoundsForAspect(currentSpriteName);
 
@@ -100,7 +161,7 @@ namespace Orc_Invaders.Entities
 
         private void InitializeBounds()
         {
-            var dims = _atlas.GetSpriteDimensions("sprite1") ?? (width: DefaultSpriteWidth, height: DefaultSpriteHeight);
+            var dims = _atlas.GetSpriteDimensions("shoot_up_0") ?? (width: DefaultSpriteWidth, height: DefaultSpriteHeight);
 
             float aspect = dims.width / dims.height;
             float spriteWidth = SpriteHeight * aspect;
@@ -119,7 +180,7 @@ namespace Orc_Invaders.Entities
         private void AdjustBoundsForAspect(string spriteName)
         {
             var currentDims = _atlas.GetSpriteDimensions(spriteName);
-            var baseDims = _atlas.GetSpriteDimensions("sprite1");
+            var baseDims = _atlas.GetSpriteDimensions("shoot_up_0");
 
             if (currentDims.HasValue && baseDims.HasValue)
             {
@@ -137,6 +198,23 @@ namespace Orc_Invaders.Entities
         private void HandlePlayerMovement(InputManager inputManager, float deltaTime)
         {
             var movement = inputManager.GetMovementVector();
+            if (!_isShooting)
+            {
+                if (movement.LengthSquared > 0f)
+                {
+                    _currentState = PlayerState.Walk;
+                    // Evaluate directions based on priority input vectors
+                    if (movement.X < 0f) _currentDirection = Direction.Left;
+                    else if (movement.X > 0f) _currentDirection = Direction.Right;
+                    else if (movement.Y < 0f) _currentDirection = Direction.Down;
+                    else if (movement.Y > 0f) _currentDirection = Direction.Up;
+                }
+                else
+                {
+                    _currentState = PlayerState.Idle;
+                }
+            }
+
             if (movement.LengthSquared > 0f)
             {
                 const float playerSpeed = 1f;
@@ -155,13 +233,42 @@ namespace Orc_Invaders.Entities
         {
             _bullets.RemoveAll(b => b.IsOutOfBounds);
             foreach (var bullet in _bullets)
-                bullet.MoveUp(deltaTime);
+                bullet.Update(deltaTime);
         }
 
         private void UpdateCollisionShape()
         {
             CollisionShape.Center = bounds.Center;
             CollisionShape.HalfSize = (bounds.Max - bounds.Min) * 0.1f;
+        }
+
+        private string GetCurrentSpriteName()
+        {
+            // Force the action string to use "shoot" for movement/idling states 
+            // since those are the keys available in your JSON file.
+            string actionStr = "shoot";
+
+            string directionStr = _currentDirection.ToString().ToLower();
+
+            int frame = 0;
+
+            if (_currentState == PlayerState.Shoot)
+            {
+                frame = _animationController.CurrentFrame;
+            }
+            else if (_currentState == PlayerState.Walk)
+            {
+                // Loop through the first 4 frames (0 to 3) of the casting animation 
+                // to simulate a moving/shuffling walk cycle
+                frame = _animationController.CurrentFrame % 4;
+            }
+            else // PlayerState.Idle
+            {
+                // Stiff frame 0 for standing completely still
+                frame = 0;
+            }
+
+            return $"{actionStr}_{directionStr}_{frame}";
         }
     }
 }
