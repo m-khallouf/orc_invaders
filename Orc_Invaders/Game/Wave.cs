@@ -27,7 +27,7 @@ namespace Orc_Invaders.Game
         private const float SauronWeaponSpawnDelay = 0.5f;
 
         private readonly List<Enemy> _enemies = [];
-        private readonly List<Weapon> _weapons = [];
+        private readonly List<Projectile> _weapons = [];
         private readonly Player _player;
         private readonly int _waveNumber;
         
@@ -166,7 +166,7 @@ namespace Orc_Invaders.Game
 
             _weapons.RemoveAll(w => w.IsOutOfBounds);
             foreach (var weapon in _weapons)
-                weapon.Fall(deltaTime);
+                weapon.Update(deltaTime);
         }
 
         private void HandleSpawning()
@@ -177,7 +177,8 @@ namespace Orc_Invaders.Game
                 {
                     if (enemy.Type == Enemy.EnemyType.Sauron) continue;
                     string tex = enemy.Type == Enemy.EnemyType.Saruman ? "orbitSaruman.png" : "sword.png";
-                    _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize, tex));
+                    Vector2 fallVelocity = new Vector2(0f, -0.5f);
+                    _weapons.Add(new Projectile(enemy.bounds.Center, WeaponSize, fallVelocity, tex));
                 }
                 _timer = 0f;
             }
@@ -187,7 +188,8 @@ namespace Orc_Invaders.Game
                 foreach (var enemy in _enemies)
                 {
                     if (enemy.Type != Enemy.EnemyType.Sauron) continue;
-                    _weapons.Add(new Weapon(enemy.bounds.Center, WeaponSize, "eyeSauron.png"));
+                    Vector2 eyeVelocity = new Vector2(0f, -0.5f);
+                    _weapons.Add(new Projectile(enemy.bounds.Center, WeaponSize, eyeVelocity, "eyeSauron.png"));
                 }
                 _sauronTimer = 0f;
             }
