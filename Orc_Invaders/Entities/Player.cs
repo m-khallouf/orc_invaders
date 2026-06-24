@@ -11,7 +11,7 @@ namespace Orc_Invaders.Entities
         public Box2 bounds;
         public BoxCollider CollisionShape { get; private set; }
 
-        
+
         public bool IsDead => HealthSystem.IsDead;
         public IReadOnlyList<Projectile> Bullets => _bullets;
 
@@ -21,7 +21,7 @@ namespace Orc_Invaders.Entities
         private readonly List<Projectile> _bullets = new();
 
         private float _shootCooldown = 0f;
-        private const float ShootCooldownTime = 0.5f;
+        private const float ShootCooldownTime = 0.3f;
         private const float BulletSize = 0.03f;
         private const float SpriteHeight = 0.2f;
         private const float TexW = 1443f;
