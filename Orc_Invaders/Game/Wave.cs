@@ -303,14 +303,15 @@ namespace Orc_Invaders.Game
             Draw.Rectangle(_fullScreenBounds, new Box2(0, 0, 1, 1));
             GL.Color4(1f, 1f, 1f, 1f); // Reset color mask
 
-            string pauseText = "GAME PAUSED";
-            string resumePrompt = "CLICK GEAR AGAIN TO RESUME";
+            var text = LanguageManager.Get(_gameManager.Settings.Language);
+            string title = text.Pause.Title;
+            string subTitle = text.Pause.Subtitle;
 
-            float pWidth = Font.MeasureWidth(pauseText, size: 0.08f);
-            float rWidth = Font.MeasureWidth(resumePrompt, size: 0.04f);
+            float pWidth = Font.MeasureWidth(title, size: 0.08f);
+            float rWidth = Font.MeasureWidth(subTitle, size: 0.04f);
 
-            _font.Render(pauseText, -pWidth / 2f, 0.2f, 0.08f);
-            _font.Render(resumePrompt, -rWidth / 2f, 0f, 0.04f);
+            _font.Render(title, -pWidth / 2f, 0.2f, 0.08f);
+            _font.Render(subTitle, -rWidth / 2f, 0f, 0.04f);
 
             _retryButton.DrawButton();
             _quitButton.DrawButton();

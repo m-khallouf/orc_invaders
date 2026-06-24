@@ -30,6 +30,14 @@ namespace Orc_Invaders.Framework
             public string Language { get; init; } = "";
         }
 
+        public class PauseStrings
+        {
+            public string Title { get; init; } = "";
+            public string Subtitle { get; init; } = "";
+            public string Resume { get; init; } = "";
+            public string MainMenu { get; init; } = "";
+        }
+
         public class GameOverStrings
         {
             public string Title { get; init; } = "";
@@ -37,14 +45,16 @@ namespace Orc_Invaders.Framework
         }
 
         // The master dictionary containing ALL text for ALL languages
-        private static readonly Dictionary<Language, (MenuStrings Menu, SettingsStrings Settings, GameOverStrings GameOver)> Locales = new()
+        private static readonly Dictionary<Language, (MenuStrings Menu, SettingsStrings Settings, PauseStrings Pause, GameOverStrings GameOver)> Locales = new()
         {
             {
                 Language.English,
                 (
                     new MenuStrings { Title = "ORC INVADERS", Play = "PLAY", Settings = "SETTINGS" },
                     new SettingsStrings { Title = "SETTINGS MENU", MoveUp = "UP:", MoveDown = "DOWN:", MoveLeft = "LEFT:", MoveRight = "RIGHT:", Shoot = "SHOOT:", Language = "LANGUAGE", Back = "BACK", Save = "SAVE", Change = "CHANGE" },
+                    new PauseStrings { Title = "PAUSED", Subtitle = "Click the gear icon to resume", Resume = "RESUME", MainMenu = "MAIN MENU" },
                     new GameOverStrings { Title = "GAME OVER", MainMenu = "Press Any Key to Return to Main Menu" }
+                    
                 )
             },
             {
@@ -52,6 +62,7 @@ namespace Orc_Invaders.Framework
                 (
                     new MenuStrings { Title = "ORK EINDRINGLINGE", Play = "SPIELEN", Settings = "EINSTELLUNGEN" },
                     new SettingsStrings { Title = "EINSTELLUNGEN", MoveUp = "HOCH:", MoveDown = "RUNTER:", MoveLeft = "LINKS:", MoveRight = "RECHTS:", Shoot = "SCHIESSEN:", Language = "SPRACHE", Back = "ZURÜCK", Save = "SPEICHERN", Change = "ÄNDERN" },
+                    new PauseStrings { Title = "PAUSIERT", Subtitle = "Klicke auf das Zahnradsymbol, um fortzufahren", Resume = "FORTSETZEN", MainMenu = "HAUPTMENÜ" },
                     new GameOverStrings { Title = "SPIEL VORBEI", MainMenu = "Drücken eine beliebige Taste, um zum Hauptmenü zurückzukehren" }
                 )
             },
@@ -60,6 +71,7 @@ namespace Orc_Invaders.Framework
                 (
                     new MenuStrings { Title = "GLAMHOTH", Play = "CERI", Settings = "THALION" },
                     new SettingsStrings { Title = "DHORDH MENÚ", MoveUp = "AM-MEN-", MoveDown = "AM-DOWN-", MoveLeft = "AM-LEFT-", MoveRight = "AM-RIGHT-", Shoot = "AM-SHOOT-", Language = "LANGUAGE", Back = "DAN", Save = "BREG", Change = "CHANGE" },
+                    new PauseStrings { Title = "PAUSIERT", Subtitle = "Klicke auf das Zahnradsymbol, um fortzufahren", Resume = "FORTSETZEN", MainMenu = "HAUPTMENÜ" },
                     new GameOverStrings { Title = "GLAMHOTH", MainMenu = "AM-ANY-KEY-RETURN-MAIN-MENU" }
                 )
             }
@@ -68,7 +80,7 @@ namespace Orc_Invaders.Framework
         /// <summary>
         /// Safely retrieves the localized strings for a specific language.
         /// </summary>
-        public static (MenuStrings Menu, SettingsStrings Settings, GameOverStrings GameOver) Get(Language language)
+        public static (MenuStrings Menu, SettingsStrings Settings, PauseStrings Pause, GameOverStrings GameOver) Get(Language language)
         {
             return Locales.TryGetValue(language, out var translations)
                 ? translations
