@@ -14,6 +14,12 @@ namespace Orc_Invaders.Entities
         public BoxCollider CollisionShape { get; private set; }
 
         private bool _movingToEnd = true;
+        private SpriteAtlas? _atlas;
+        private AnimationController? _animationController;
+
+        private const float SauronTexW = 816f;
+        private const float SauronTexH = 314f;
+        private const int SauronFrameCount = 13;
 
         public enum EnemyType
         {
@@ -58,7 +64,16 @@ namespace Orc_Invaders.Entities
                     break;
                 case EnemyType.Sauron:
                     MaxHealth = 10;
-                    enemyTexture = EmbeddedResource.LoadTexture("Sauron.png");
+                    enemyTexture = EmbeddedResource.LoadTexture("sauronSpritesheet.png.png");
+
+                    using (var textureCoordinates = EmbeddedResource.LoadResource("sauronWalkShootingCoordinates.json"))
+                    using (var reader = new System.IO.StreamReader(textureCoordinates))
+                    {
+                        _atlas = new SpriteAtlas(reader.ReadToEnd());
+                    }
+
+                    _animationController = new AnimationController(frameDuration: 0.06f, totalFrames: SauronFrameCount);
+                    _animationController.Play();
                     break;
                 default:
                     MaxHealth = 1;
@@ -102,6 +117,8 @@ namespace Orc_Invaders.Entities
 
         public void UpdateAnimation(float deltaTime, float speed)
         {
+            _animationController?.Update(deltaTime);
+
             Vector2 target = _movingToEnd ? EndPos : StartPos;
             Vector2 currentPos = bounds.Center;
 
@@ -124,12 +141,30 @@ namespace Orc_Invaders.Entities
             UpdateCollisionShape();
         }
 
+        public void Render(Box2 textureSource)
+        {
+            if (Type != EnemyType.Sauron || _atlas is null || _animationController is null)
+            {
+                Draw.Sprite(enemyTexture, bounds, textureSource);
+                return;
+            }
+
+            var uv = _atlas.GetUV(GetCurrentSauronSpriteName(), SauronTexW, SauronTexH);
+            Draw.Sprite(enemyTexture, bounds, uv);
+        }
+
         // Enemy Hitbox
         private void UpdateCollisionShape()
         {
             CollisionShape.Center = bounds.Center;
             var halfSize = new Vector2(Size * 2f, Size) * 0.3f;
             CollisionShape.HalfSize = halfSize;
+        }
+
+        private string GetCurrentSauronSpriteName()
+        {
+            string direction = _movingToEnd ? "right" : "left";
+            return $"shoot_{direction}_{_animationController!.CurrentFrame}";
         }
     }
 }

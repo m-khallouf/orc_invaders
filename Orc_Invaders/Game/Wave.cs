@@ -275,7 +275,7 @@ namespace Orc_Invaders.Game
             {
                 foreach (var enemy in _enemies)
                 {
-                    Draw.Sprite(enemy.enemyTexture, enemy.bounds, texSource);
+                    enemy.Render(texSource);
                     RenderEnemyHealthBar(enemy);
                 }
 
