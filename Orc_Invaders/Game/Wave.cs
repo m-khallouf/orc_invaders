@@ -25,7 +25,9 @@ namespace Orc_Invaders.Game
         private const float IntroTextDuration = 3.0f;
         private const float PlayerPreparationDuration = 1.5f;
         private const float WeaponSpawnDelay = 2f;
-        private const float SauronWeaponSpawnDelay = 0.5f;
+        private const float SauronWeaponSpawnDelay = 0.75f;
+        private const float SauronMoveSpeed = 0.3f;
+        private const float SauronWeaponSpeed = 0.6f;
 
         private readonly List<Enemy> _enemies = [];
         private readonly List<Projectile> _weapons = [];
@@ -164,8 +166,15 @@ namespace Orc_Invaders.Game
 
         private void UpdateEntities(float deltaTime)
         {
+            Vector2 playerCenter = _player.bounds.Center;
+
             foreach (var enemy in _enemies)
-                enemy.UpdateAnimation(deltaTime, speed: enemy.Type == Enemy.EnemyType.Sauron ? 0.7f : 0.3f);
+            {
+                if (enemy.Type == Enemy.EnemyType.Sauron)
+                    enemy.UpdateSauron(deltaTime, SauronMoveSpeed, playerCenter);
+                else
+                    enemy.UpdateAnimation(deltaTime, 0.3f);
+            }
 
             _weapons.RemoveAll(w => w.IsOutOfBounds);
             foreach (var weapon in _weapons)
@@ -191,7 +200,7 @@ namespace Orc_Invaders.Game
                 foreach (var enemy in _enemies)
                 {
                     if (enemy.Type != Enemy.EnemyType.Sauron) continue;
-                    Vector2 eyeVelocity = new Vector2(0f, -0.5f);
+                    Vector2 eyeVelocity = enemy.GetSauronProjectileVelocity(_player.bounds.Center, SauronWeaponSpeed);
                     _weapons.Add(new Projectile(enemy.bounds.Center, WeaponSize, eyeVelocity, "eyeSauron.png"));
                 }
                 _sauronTimer = 0f;
