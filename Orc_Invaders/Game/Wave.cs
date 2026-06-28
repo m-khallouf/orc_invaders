@@ -1,9 +1,10 @@
-﻿using Orc_Invaders.Framework;
-using OpenTK.Graphics.OpenGL;
+﻿using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
+using Orc_Invaders.Entities;
+using Orc_Invaders.Framework;
 using Orc_Invaders.Scenes;
 using Orc_Invaders.UI;
-using Orc_Invaders.Entities;
+using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Game
 {
@@ -24,15 +25,18 @@ namespace Orc_Invaders.Game
         private const float IntroTextDuration = 3.0f;
         private const float PlayerPreparationDuration = 1.5f;
         private const float WeaponSpawnDelay = 2f;
-        private const float SauronWeaponSpawnDelay = 0.5f;
+        private const float SauronWeaponSpawnDelay = 0.75f;
+        private const float SauronMoveSpeed = 0.3f;
+        private const float SauronWeaponSpeed = 0.6f;
 
         private readonly List<Enemy> _enemies = [];
         private readonly List<Projectile> _weapons = [];
         private readonly Player _player;
         private readonly int _waveNumber;
-        
+
         private const float WeaponSize = 0.05f;
         private readonly Font _font;
+        private readonly Texture2D _enemyHealthBarTexture;
 
         private readonly Button _gearButton;
         private Box2 _gearButtonBounds = new(0.82f, 0.82f, 0.95f, 0.95f);
@@ -57,6 +61,7 @@ namespace Orc_Invaders.Game
             _gameManager = gameManager;
             _inputManager = inputManager;
             _font = new Font(EmbeddedResource.LoadTexture("ascii.png"));
+            _enemyHealthBarTexture = EmbeddedResource.LoadTexture("healthBar.png");
 
             _gearButton = new Button("gear.png", _gearButtonBounds, null, null);
             _retryButton = new Button("restart.png", _retryButtonBounds, null, null);
@@ -161,8 +166,15 @@ namespace Orc_Invaders.Game
 
         private void UpdateEntities(float deltaTime)
         {
+            Vector2 playerCenter = _player.bounds.Center;
+
             foreach (var enemy in _enemies)
-                enemy.UpdateAnimation(deltaTime, speed: enemy.Type == Enemy.EnemyType.Sauron ? 0.7f : 0.3f);
+            {
+                if (enemy.Type == Enemy.EnemyType.Sauron)
+                    enemy.UpdateSauron(deltaTime, SauronMoveSpeed, playerCenter);
+                else
+                    enemy.UpdateAnimation(deltaTime, 0.3f);
+            }
 
             _weapons.RemoveAll(w => w.IsOutOfBounds);
             foreach (var weapon in _weapons)
@@ -188,7 +200,7 @@ namespace Orc_Invaders.Game
                 foreach (var enemy in _enemies)
                 {
                     if (enemy.Type != Enemy.EnemyType.Sauron) continue;
-                    Vector2 eyeVelocity = new Vector2(0f, -0.5f);
+                    Vector2 eyeVelocity = enemy.GetSauronProjectileVelocity(_player.bounds.Center, SauronWeaponSpeed);
                     _weapons.Add(new Projectile(enemy.bounds.Center, WeaponSize, eyeVelocity, "eyeSauron.png"));
                 }
                 _sauronTimer = 0f;
@@ -271,11 +283,40 @@ namespace Orc_Invaders.Game
             if (_state == WaveState.Playing || (_state == WaveState.Paused && _previousState == WaveState.Playing))
             {
                 foreach (var enemy in _enemies)
-                    Draw.Sprite(enemy.enemyTexture, enemy.bounds, texSource);
+                {
+                    enemy.Render(texSource);
+                    RenderEnemyHealthBar(enemy);
+                }
 
                 foreach (var weapon in _weapons)
                     weapon.Render(texSource);
             }
+        }
+
+        private void RenderEnemyHealthBar(Enemy enemy)
+        {
+            if (enemy.MaxHealth <= 1 || enemy.IsDead) return;
+
+            float healthPercent = (float)enemy.CurrentHealth / enemy.MaxHealth;
+
+            // Links neben dem GearButton, waagrecht
+            float barHeight = 0.10f;
+            float barMaxX = _gearButtonBounds.Min.X - 0.05f;
+            float barMinX = barMaxX - 0.6f; // Gesamtbreite der Bar
+
+            float barMaxY = _gearButtonBounds.Max.Y - (_gearButtonBounds.Max.Y - _gearButtonBounds.Min.Y) / 2f + barHeight / 2f;
+            float barMinY = barMaxY - barHeight;
+
+            // Hintergrund (leere Bar)
+            GL.Color4(0.3f, 0.3f, 0.3f, 1f);
+            Draw.Sprite(_enemyHealthBarTexture, new Box2(barMinX, barMinY, barMaxX, barMaxY), new Box2(0f, 0f, 1f, 1f));
+            GL.Color4(1f, 1f, 1f, 1f);
+
+            // Gefüllter Teil (von links nach rechts)
+            float filledMaxX = barMinX + (barMaxX - barMinX) * healthPercent;
+            Box2 barBounds = new(barMinX, barMinY, filledMaxX, barMaxY);
+            Box2 barTexSource = new(0f, 0f, healthPercent, 1f);
+            Draw.Sprite(_enemyHealthBarTexture, barBounds, barTexSource);
         }
 
         private void RenderIntroText()

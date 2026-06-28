@@ -9,12 +9,10 @@ namespace Orc_Invaders.Entities
         public Box2 bounds;
         public bool IsActive { get; private set; } = true;
         public BoxCollider CollisionShape { get; private set; }
-        public bool IsOutOfBounds => bounds.Max.Y > 1f || bounds.Min.Y < -1f || !IsActive;
-
+        public bool IsOutOfBounds => bounds.Max.Y > 1f || bounds.Min.Y < -1f || bounds.Max.X > 2f || bounds.Min.X < -2f || !IsActive;
         private readonly Texture2D _texture;
         private readonly Vector2 _velocity;
         private readonly float _rotationAngle;
-        
         public Projectile(Vector2 position, float size, Vector2 velocity, string textureName)
         {
             _texture = EmbeddedResource.LoadTexture(textureName);

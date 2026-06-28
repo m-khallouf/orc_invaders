@@ -1,0 +1,408 @@
+[
+  {
+    "name": "shoot_up_0",
+    "x": 0,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_1",
+    "x": 64,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_2",
+    "x": 128,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_3",
+    "x": 192,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_4",
+    "x": 256,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_5",
+    "x": 320,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_6",
+    "x": 384,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_7",
+    "x": 448,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_8",
+    "x": 512,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_9",
+    "x": 576,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_10",
+    "x": 640,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_11",
+    "x": 704,
+    "y": 0,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_up_12",
+    "x": 768,
+    "y": 0,
+    "width": 48,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_0",
+    "x": 0,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_1",
+    "x": 64,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_2",
+    "x": 128,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_3",
+    "x": 192,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_4",
+    "x": 256,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_5",
+    "x": 320,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_6",
+    "x": 384,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_7",
+    "x": 448,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_8",
+    "x": 512,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_9",
+    "x": 576,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_10",
+    "x": 640,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_11",
+    "x": 704,
+    "y": 64,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_left_12",
+    "x": 768,
+    "y": 64,
+    "width": 48,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_0",
+    "x": 0,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_1",
+    "x": 64,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_2",
+    "x": 128,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_3",
+    "x": 192,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_4",
+    "x": 256,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_5",
+    "x": 320,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_6",
+    "x": 384,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_7",
+    "x": 448,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_8",
+    "x": 512,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_9",
+    "x": 576,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_10",
+    "x": 640,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_11",
+    "x": 704,
+    "y": 128,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_down_12",
+    "x": 768,
+    "y": 128,
+    "width": 48,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_0",
+    "x": 0,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_1",
+    "x": 64,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_2",
+    "x": 128,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_3",
+    "x": 192,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_4",
+    "x": 256,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_5",
+    "x": 320,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_6",
+    "x": 384,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_7",
+    "x": 448,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_8",
+    "x": 512,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_9",
+    "x": 576,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_10",
+    "x": 640,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_11",
+    "x": 704,
+    "y": 192,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "name": "shoot_right_12",
+    "x": 768,
+    "y": 192,
+    "width": 48,
+    "height": 64
+  },
+  {
+    "name": "die_0",
+    "x": 0,
+    "y": 256,
+    "width": 64,
+    "height": 58
+  },
+  {
+    "name": "die_1",
+    "x": 64,
+    "y": 256,
+    "width": 64,
+    "height": 58
+  },
+  {
+    "name": "die_2",
+    "x": 128,
+    "y": 256,
+    "width": 64,
+    "height": 58
+  },
+  {
+    "name": "die_3",
+    "x": 192,
+    "y": 256,
+    "width": 64,
+    "height": 58
+  },
+  {
+    "name": "die_4",
+    "x": 256,
+    "y": 256,
+    "width": 64,
+    "height": 58
+  },
+  {
+    "name": "die_5",
+    "x": 320,
+    "y": 256,
+    "width": 64,
+    "height": 58
+  }
+]

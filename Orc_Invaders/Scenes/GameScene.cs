@@ -3,6 +3,7 @@ using OpenTK.Mathematics;
 using Orc_Invaders.Entities;
 using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
+using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Scenes
 {
@@ -12,6 +13,10 @@ namespace Orc_Invaders.Scenes
         private Wave _currentWave;
         private readonly GameManager _gameManager;
         private readonly InputManager _inputManager;
+        private readonly Texture2D _wave1Background;
+        private readonly Texture2D _wave2Background;
+        private readonly Texture2D _wave3Background;
+
 
         private int _currentWaveNumber = 1;
 
@@ -19,6 +24,9 @@ namespace Orc_Invaders.Scenes
         {
             _gameManager = gameManager;
             _inputManager = inputManager;
+            _wave1Background = EmbeddedResource.LoadTexture("background1.jpg");
+            _wave2Background = EmbeddedResource.LoadTexture("background2.jpg");
+            _wave3Background = EmbeddedResource.LoadTexture("background3.jpg");
             _player = new Player(_gameManager, _inputManager);
             _currentWave = new Wave(_player, _currentWaveNumber, _gameManager, _inputManager);
         }
@@ -55,6 +63,21 @@ namespace Orc_Invaders.Scenes
 
         public override void RenderBackground()
         {
+            if (_currentWaveNumber == 1)
+            {
+                Draw.Sprite(_wave1Background, FullScreenBounds, FullTextureSource);
+                return;
+            }
+            else if (_currentWaveNumber == 2)
+            {
+                Draw.Sprite(_wave2Background, FullScreenBounds, FullTextureSource);
+                return;
+            }
+            else if (_currentWaveNumber == 3)
+            {
+                Draw.Sprite(_wave3Background, FullScreenBounds, FullTextureSource);
+                return;
+            }
             GL.ClearColor(Color4.CornflowerBlue);
             GL.Clear(ClearBufferMask.ColorBufferBit);
         }
