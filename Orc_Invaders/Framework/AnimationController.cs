@@ -15,10 +15,19 @@
             _totalFrames = totalFrames;
         }
 
+        /// <summary>
+        /// Starts playback from frame 0. Use for one-shot animations (e.g. a shooting burst).
+        /// </summary>
         public void Play()
         {
             IsPlaying = true;
             CurrentFrame = 0;
+            _timer = 0f;
+        }
+        public void Loop()
+        {
+            IsPlaying = true;
+            CurrentFrame = 0; // safe — we only call this when IsPlaying just became false
             _timer = 0f;
         }
 
@@ -35,7 +44,7 @@
                 if (CurrentFrame >= _totalFrames)
                 {
                     IsPlaying = false;
-                    CurrentFrame = 0; // Fall back to idle baseline
+                    CurrentFrame = 0;
                 }
             }
         }
