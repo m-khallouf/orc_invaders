@@ -3,6 +3,7 @@ using OpenTK.Mathematics;
 using Orc_Invaders.Entities;
 using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
+using Orc_Invaders.UI;
 using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Scenes
@@ -11,43 +12,49 @@ namespace Orc_Invaders.Scenes
     {
         private readonly Player _player;
         private Wave _currentWave;
+        private WaveUI _waveUi;
+
         private readonly GameManager _gameManager;
         private readonly InputManager _inputManager;
-        private readonly Texture2D _wave1Background;
-        private readonly Texture2D _wave2Background;
-        private readonly Texture2D _wave3Background;
 
-
+        private readonly Texture2D[] _backgrounds;
         private int _currentWaveNumber = 1;
 
         public GameScene(GameManager gameManager, InputManager inputManager)
         {
             _gameManager = gameManager;
             _inputManager = inputManager;
-            _wave1Background = EmbeddedResource.LoadTexture("background1.jpg");
-            _wave2Background = EmbeddedResource.LoadTexture("background2.jpg");
-            _wave3Background = EmbeddedResource.LoadTexture("background3.jpg");
-            _player = new Player(_gameManager, _inputManager);
-            _currentWave = new Wave(_player, _currentWaveNumber, _gameManager, _inputManager);
+
+            _backgrounds = [
+                EmbeddedResource.LoadTexture("background1.jpg"),
+                EmbeddedResource.LoadTexture("background2.jpg"),
+                EmbeddedResource.LoadTexture("background3.jpg"),
+            ];
+
+            _player = new Player(_gameManager);
+
+            _currentWave = new Wave(_player, _currentWaveNumber);
+            _waveUi = new WaveUI(_currentWave, _gameManager);
+
+            WireWaveUIEvents(inputManager);
         }
 
         public override void Update(float deltaTime, InputManager inputManager)
         {
-            if (!_currentWave.IsPaused)
-            {
+            if (_currentWave.State != Wave.WaveState.Paused)
                 _player.Update(_inputManager, deltaTime);
-            }
-            _currentWave.Update(deltaTime);
 
+            _currentWave.Update(deltaTime);
 
             if (_currentWave.IsCleared)
             {
                 _currentWaveNumber++;
 
-
                 if (_currentWaveNumber <= 3)
                 {
-                    _currentWave = new Wave(_player, _currentWaveNumber, _gameManager, _inputManager);
+                    _currentWave = new Wave(_player, _currentWaveNumber);
+                    _waveUi = new WaveUI(_currentWave, _gameManager);
+                    WireWaveUIEvents(inputManager);
                 }
                 else
                 {
@@ -63,33 +70,39 @@ namespace Orc_Invaders.Scenes
 
         public override void RenderBackground()
         {
-            if (_currentWaveNumber == 1)
-            {
-                Draw.Sprite(_wave1Background, FullScreenBounds, FullTextureSource);
-                return;
-            }
-            else if (_currentWaveNumber == 2)
-            {
-                Draw.Sprite(_wave2Background, FullScreenBounds, FullTextureSource);
-                return;
-            }
-            else if (_currentWaveNumber == 3)
-            {
-                Draw.Sprite(_wave3Background, FullScreenBounds, FullTextureSource);
-                return;
-            }
-            GL.ClearColor(Color4.CornflowerBlue);
-            GL.Clear(ClearBufferMask.ColorBufferBit);
+            int idx = Math.Clamp(_currentWaveNumber - 1, 0, _backgrounds.Length - 1);
+            Draw.Sprite(_backgrounds[idx], FullScreenBounds, FullTextureSource);
         }
 
         public override void Render()
         {
-            _currentWave.Render(FullTextureSource);
+            bool isGameplayActive = _currentWave.State == Wave.WaveState.Playing ||
+                                   (_currentWave.State == Wave.WaveState.Paused && !_currentWave.IsCleared);
+
+            // Render player always — only enemies/weapons are gated behind wave state
+            _player.Render(FullTextureSource);
+
+            if (isGameplayActive)
+            {
+                foreach (var enemy in _currentWave.Enemies)
+                    enemy.Render(FullTextureSource);
+
+                foreach (var weapon in _currentWave.Weapons)
+                    weapon.Render(FullTextureSource);
+            }
+
+            _waveUi.RenderUIElements();
         }
 
         public override void OnMouseClick(float xNormalized, float yNormalized)
         {
-            _currentWave.OnMouseClick(new Vector2(xNormalized, yNormalized), _gameManager, this);
+            _waveUi.HandleMouseClick(new Vector2(xNormalized, yNormalized));
+        }
+
+        private void WireWaveUIEvents(InputManager inputManager)
+        {
+            _waveUi.RetryRequested += () => _gameManager.SwitchScene(new GameScene(_gameManager, inputManager));
+            _waveUi.QuitRequested += () => _gameManager.SwitchScene(new MenuScene(_gameManager));
         }
     }
 }
