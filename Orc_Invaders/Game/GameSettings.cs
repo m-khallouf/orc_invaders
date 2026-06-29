@@ -1,7 +1,5 @@
 ﻿using OpenTK.Windowing.GraphicsLibraryFramework;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Orc_Invaders.Framework;
 
 namespace Orc_Invaders.Game
 {
@@ -13,6 +11,6 @@ namespace Orc_Invaders.Game
         public Keys MoveRight { get; set; } = Keys.D;
         public Keys Shoot { get; set; } = Keys.Space;
 
-        public Language Language { get; set; } = Language.English;
+        public LanguageManager.Language Language { get; set; } = LanguageManager.Language.English;
     }
 }
