@@ -13,9 +13,6 @@ namespace Orc_Invaders.Entities
 
         public bool IsDead => HealthSystem.IsDead;
         public IReadOnlyList<Projectile> Bullets => _bullets;
-
-        // FIX: was EmbeddedResource.LoadTexture() — now TextureCache.Get() so the
-        // spritesheet is not reloaded if Player is ever reconstructed mid-session.
         private readonly Texture2D _playerTexture;
         private readonly SpriteAtlas _atlas;
         private readonly AnimationController _animationController;
