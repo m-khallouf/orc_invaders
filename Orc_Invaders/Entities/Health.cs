@@ -18,17 +18,13 @@ namespace Orc_Invaders.Entities
         private readonly Texture2D _leafFull;
         private readonly Texture2D _leafEmpty;
 
-        private readonly GameManager _gameManager;
-
-        public Health(int maxHealth, GameManager gameManager, float invincibilityDuration = 1.0f)
+        public Health(int maxHealth, float invincibilityDuration = 1.0f)
         {
             MaxHealth = maxHealth;
             CurrentHealth = maxHealth;
             _invincibilityDuration = invincibilityDuration;
-            _gameManager = gameManager;
-
-            _leafFull = EmbeddedResource.LoadTexture("healthLeafFull.png");
-            _leafEmpty = EmbeddedResource.LoadTexture("healthLeafEmpty.png");
+            _leafFull = TextureCache.Get("healthLeafFull.png");
+            _leafEmpty = TextureCache.Get("healthLeafEmpty.png");
         }
 
         public void Update(float deltaTime)
@@ -51,7 +47,7 @@ namespace Orc_Invaders.Entities
             return IsInvincible && MathF.Sin(_invincibilityTimer * 30f) < 0f;
         }
 
-        public void Render()
+        public void Render(float invAspectRatio)
         {
             // Clean uniform dimensions. The matrix handles rendering stretch.
             float leafHeight = 0.12f;
@@ -62,7 +58,7 @@ namespace Orc_Invaders.Entities
             float totalWidth = (MaxHealth * leafSizeX) + ((MaxHealth - 1) * spacingX);
 
             // Find the true visible right edge under the current aspect scale
-            float rightEdge = 1.0f / _gameManager.InvAspectRatio;
+            float rightEdge = 1.0f / invAspectRatio;
             float startX = (rightEdge - 0.05f) - totalWidth; // Anchor relative to true edge
             float bottomY = -0.92f;
 
