@@ -19,8 +19,6 @@ namespace Orc_Invaders.Scenes
         private float _mouseX = -2f;
         private float _mouseY = -2f;
 
-        private readonly string _text;
-
         public MenuScene(GameManager gameManager) : base("background.png")
         {
             _gameManager = gameManager;
@@ -56,7 +54,7 @@ namespace Orc_Invaders.Scenes
             var text = LanguageManager.Get(_gameManager.Settings.Language);
             float titleWidth = Font.MeasureWidth(text.Menu.Title, size: 0.05f);
 
-            _font.Render(text.Menu.Title,x: -titleWidth / 2f, y: 0.5f, size: 0.05f);
+            _font.Render(text.Menu.Title, x: -titleWidth / 2f, y: 0.5f, size: 0.05f);
             _playButton.DrawButton();
             _settingsButton.DrawButton();
         }
