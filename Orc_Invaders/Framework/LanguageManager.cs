@@ -3,12 +3,11 @@ using Orc_Invaders.Game;
 
 namespace Orc_Invaders.Framework
 {
-    internal static class LanguageManager
+    public class LanguageManager
     {
-        // Fallback language if a key or language is missing
+        public enum Language { English, German, Elvish }
         private const Language DefaultLanguage = Language.English;
 
-        // Group your strings cleanly by Scene or UI Element
         public class MenuStrings
         {
             public string Title { get; init; } = "";
