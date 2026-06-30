@@ -1,6 +1,5 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Entities;
-using Orc_Invaders.Framework;
 
 namespace Orc_Invaders.Game
 {
@@ -39,7 +38,7 @@ namespace Orc_Invaders.Game
                     SpawnOrcRow(5, -1f, 0.3f, 0.3f, 0.08f);
                     break;
                 case 3:
-                    Enemies.Add(new Sauron(new Vector2(0f, 0.8f), 0.15f));
+                    Enemies.Add(new Sauron(new Vector2(0f, 0.8f), 0.35f));
                     break;
             }
         }
