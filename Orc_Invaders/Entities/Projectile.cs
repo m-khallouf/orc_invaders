@@ -12,8 +12,8 @@ namespace Orc_Invaders.Entities
         public BoxCollider CollisionShape { get; private set; }
 
         public bool IsOutOfBounds =>
-            Bounds.Max.Y > 1f || Bounds.Min.Y < -1f ||
-            Bounds.Max.X > 2f || Bounds.Min.X < -2f ||
+            Bounds.Min.Y < -2f || Bounds.Max.Y > 2f ||
+            Bounds.Min.X < -2f || Bounds.Max.X > 2f ||
             !IsActive;
 
         private readonly Texture2D _texture;
@@ -25,8 +25,9 @@ namespace Orc_Invaders.Entities
             _texture = TextureCache.Get(textureName);
             _velocity = velocity;
 
-            Bounds = new Box2(position.X - size, position.Y - size,
-                              position.X + size, position.Y + size);
+            Bounds = new Box2(
+                position.X - size, position.Y - size,
+                position.X + size, position.Y + size);
 
             CollisionShape = new BoxCollider
             {
@@ -68,12 +69,13 @@ namespace Orc_Invaders.Entities
             }
         }
 
+        // Rotation is only used for directional projectiles like sword / orb.
+        // Diagonal velocities just pick the dominant axis — good enough visually.
         private float CalculateRotationAngle(Vector2 velocity)
         {
-            if (velocity.Y < 0f) return 180f;
-            if (velocity.X < 0f) return 90f;
-            if (velocity.X > 0f) return -90f;
-            return 0f;
+            if (MathF.Abs(velocity.X) > MathF.Abs(velocity.Y))
+                return velocity.X < 0f ? 90f : -90f;
+            return velocity.Y < 0f ? 180f : 0f;
         }
     }
 }
