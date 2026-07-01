@@ -4,6 +4,7 @@ using OpenTK.Windowing.GraphicsLibraryFramework;
 using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
 using Orc_Invaders.UI;
+using System;
 using static Orc_Invaders.Framework.LanguageManager;
 
 namespace Orc_Invaders.Scenes
@@ -129,6 +130,7 @@ namespace Orc_Invaders.Scenes
             _font.Render(_tempLanguage == Language.German ? "[X] DE" : "[ ] DE", _radioDeBounds.Min.X, _radioDeBounds.Min.Y, textSize);
             _font.Render(_tempLanguage == Language.Elvish ? "[X] EL" : "[ ] EL", _radioElBounds.Min.X, _radioElBounds.Min.Y, textSize);
 
+            // Framework specific UI items mapped onto your raw viewport placement constraints
             _font.Render(text.Settings.Back, _backBounds.Min.X, _backBounds.Min.Y, 0.04f);
             _font.Render(text.Settings.Save, _saveBounds.Min.X, _saveBounds.Min.Y, 0.04f);
 
@@ -144,15 +146,25 @@ namespace Orc_Invaders.Scenes
 
         public override void OnMouseClick(float xNormalized, float yNormalized)
         {
-            Vector2 mousePos = new(xNormalized, yNormalized);
+            // Since UiMatrix = Scale(_invAspectRatio, 1f, 1f), your X coordinates are multiplied by _invAspectRatio.
+            // To bring the incoming mouse coordinates into alignment, we must DIVIDE the incoming X by _invAspectRatio!
+            float correctedMouseX = xNormalized;
+            if (_gameManager.InvAspectRatio != 0)
+            {
+                correctedMouseX = xNormalized / _gameManager.InvAspectRatio;
+            }
 
-            if (_backButton.Contains(mousePos))
+            Vector2 mousePos = new(correctedMouseX, yNormalized);
+            Vector2 rawMousePos = new(xNormalized, yNormalized);
+
+            // Handle your layout buttons based on bounds verification tracking paths
+            if (_backButton.Contains(rawMousePos) || _backButton.Contains(mousePos))
             {
                 _gameManager.SwitchScene(new MenuScene(_gameManager));
                 return;
             }
 
-            if (_saveButton.Contains(mousePos))
+            if (_saveButton.Contains(rawMousePos) || _saveButton.Contains(mousePos))
             {
                 _gameManager.Settings.MoveUp = _tempUp;
                 _gameManager.Settings.MoveDown = _tempDown;
