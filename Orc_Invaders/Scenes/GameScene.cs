@@ -16,9 +16,16 @@ namespace Orc_Invaders.Scenes
 
         private readonly GameManager _gameManager;
         private readonly InputManager _inputManager;
-
         private readonly Texture2D[] _backgrounds;
+
         private int _currentWaveNumber = 1;
+
+        // Zoom levels
+        private const float ZoomedOutScale = 0.6f; // wave 2 zooms out to show the arena
+        private const float NormalScale = 1.0f;
+
+        // Track whether Saruman is still alive so we know when to zoom back in.
+        private bool _sarumanDefeated = false;
 
         public GameScene(GameManager gameManager, InputManager inputManager)
         {
@@ -35,7 +42,6 @@ namespace Orc_Invaders.Scenes
 
             _currentWave = new Wave(_player, _currentWaveNumber);
             _waveUi = new WaveUI(_currentWave, _gameManager);
-
             WireWaveUIEvents(inputManager);
         }
 
@@ -46,12 +52,36 @@ namespace Orc_Invaders.Scenes
 
             _currentWave.Update(deltaTime);
 
+            // --- Wave 2: zoom management ---
+            // Zoom out when wave 2 gameplay begins, zoom back in once Saruman is gone.
+            if (_currentWaveNumber == 2)
+            {
+                bool sarumanAlive = _currentWave.Enemies.Any(e => e is Saruman && !e.IsDead);
+
+                if (_currentWave.State == Wave.WaveState.Playing && sarumanAlive)
+                {
+                    // Zoom out while Saruman is alive and the wave is active
+                    _gameManager.ZoomTo(ZoomedOutScale);
+                }
+                else if (!sarumanAlive && !_sarumanDefeated)
+                {
+                    // Saruman just died — zoom back in and record it so we don't
+                    // keep resetting the target every frame.
+                    _sarumanDefeated = true;
+                    _gameManager.ZoomTo(NormalScale);
+                }
+            }
+
             if (_currentWave.IsCleared)
             {
                 _currentWaveNumber++;
 
+                // Always restore normal zoom when advancing between waves
+                _gameManager.ZoomTo(NormalScale);
+
                 if (_currentWaveNumber <= 3)
                 {
+                    _sarumanDefeated = false;
                     _currentWave = new Wave(_player, _currentWaveNumber);
                     _waveUi = new WaveUI(_currentWave, _gameManager);
                     WireWaveUIEvents(inputManager);
@@ -64,6 +94,7 @@ namespace Orc_Invaders.Scenes
 
             if (_player.IsDead)
             {
+                _gameManager.ZoomTo(NormalScale);
                 _gameManager.SwitchScene(new GameOverScene(_gameManager, _inputManager));
             }
         }
@@ -79,7 +110,6 @@ namespace Orc_Invaders.Scenes
             bool isGameplayActive = _currentWave.State == Wave.WaveState.Playing ||
                                    (_currentWave.State == Wave.WaveState.Paused && !_currentWave.IsCleared);
 
-            // Render player always — only enemies/weapons are gated behind wave state
             _player.Render(FullTextureSource);
 
             if (isGameplayActive)
@@ -101,8 +131,16 @@ namespace Orc_Invaders.Scenes
 
         private void WireWaveUIEvents(InputManager inputManager)
         {
-            _waveUi.RetryRequested += () => _gameManager.SwitchScene(new GameScene(_gameManager, inputManager));
-            _waveUi.QuitRequested += () => _gameManager.SwitchScene(new MenuScene(_gameManager));
+            _waveUi.RetryRequested += () =>
+            {
+                _gameManager.ZoomTo(NormalScale);
+                _gameManager.SwitchScene(new GameScene(_gameManager, inputManager));
+            };
+            _waveUi.QuitRequested += () =>
+            {
+                _gameManager.ZoomTo(NormalScale);
+                _gameManager.SwitchScene(new MenuScene(_gameManager));
+            };
         }
     }
 }
