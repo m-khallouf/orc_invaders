@@ -52,7 +52,7 @@ namespace Orc_Invaders.Scenes
 
             _currentWave.Update(deltaTime);
 
-            // --- Wave 2: zoom management ---
+            // Wave 2: zoom management
             // Zoom out when wave 2 gameplay begins, zoom back in once Saruman is gone.
             if (_currentWaveNumber == 2)
             {
