@@ -1,5 +1,6 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Entities;
+using Orc_Invaders.Framework;
 
 namespace Orc_Invaders.Game
 {
@@ -30,13 +31,17 @@ namespace Orc_Invaders.Game
             switch (WaveNumber)
             {
                 case 1:
-                    SpawnOrcRow(5, -1f, 0.3f, 0.8f, 0.08f);
+                    SpawnOrcRow(5, -1f, 0.3f, 0.8f, 0.12f);
                     break;
+
                 case 2:
-                    Enemies.Add(new Saruman(new Vector2(0f, 0.8f), 0.13f));
-                    SpawnOrcRow(5, -1f, 0.3f, 0.5f, 0.08f);
-                    SpawnOrcRow(5, -1f, 0.3f, 0.3f, 0.08f);
+                    // Saruman spawns off the top of the screen (Y=1.4) and walks
+                    // down to center. Size 0.35 makes him dominate the arena —
+                    // the zoom-out exists specifically to let the player see him
+                    // while still having room to dodge.
+                    Enemies.Add(new Saruman(new Vector2(0f, 1.4f), 0.35f));
                     break;
+
                 case 3:
                     Enemies.Add(new Sauron(new Vector2(0f, 0.8f), 0.35f));
                     break;
