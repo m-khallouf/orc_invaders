@@ -24,6 +24,8 @@ namespace Orc_Invaders.Scenes
             _gameManager = gameManager;
             _font = new Font(EmbeddedResource.LoadTexture("ascii.png"));
 
+            MenuMusicPlayer.SetVolume(0.5f);
+
             var text = LanguageManager.Get(_gameManager.Settings.Language);
 
             _playButton = new Button("button.png", _playButtonBounds, _font, text.Menu.Play, textSize: 0.045f);

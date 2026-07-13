@@ -10,6 +10,7 @@ class Program
         var game = new GameManager();
         var inputManager = new InputManager(window, game.OnMouseClick, game.Settings);
         game.SetInputManager(inputManager);
+        MenuMusicPlayer.PlayLoop("Assets/Audio/lotr.mp3");
 
         window.Resize += args => game.Resize(args.Width, args.Height);
         window.UpdateFrame += args => game.Update((float)args.Time);

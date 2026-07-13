@@ -32,6 +32,8 @@ namespace Orc_Invaders.Scenes
             _gameManager = gameManager;
             _inputManager = inputManager;
 
+            MenuMusicPlayer.SetVolume(0.01f);
+
             _backgrounds = [
                 EmbeddedResource.LoadTexture("background1.jpg"),
                 EmbeddedResource.LoadTexture("background2.jpg"),

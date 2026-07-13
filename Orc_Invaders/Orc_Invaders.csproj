@@ -7,10 +7,15 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.13.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="Zenseless.OpenTK" Version="0.1.97" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Assets\**\*" />
+    <Content Include="Assets\Audio\lotr.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>Assets\Audio\lotr.mp3</TargetPath>
+    </Content>
     <Compile Include="Framework\\InputManager.cs" />
   </ItemGroup>
 </Project>
