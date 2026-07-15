@@ -18,12 +18,15 @@ namespace Orc_Invaders.Entities
 
         private readonly Texture2D _texture;
         private readonly Vector2 _velocity;
-        private readonly float _rotationAngle;
+        private float _rotationAngle;
+        private readonly float _spinSpeed;
 
-        public Projectile(Vector2 position, float size, Vector2 velocity, string textureName)
+
+        public Projectile(Vector2 position, float size, Vector2 velocity, string textureName, float spinSpeed = 0f)
         {
             _texture = TextureCache.Get(textureName);
             _velocity = velocity;
+            _spinSpeed = spinSpeed;
 
             Bounds = new Box2(
                 position.X - size, position.Y - size,
@@ -35,7 +38,7 @@ namespace Orc_Invaders.Entities
                 HalfSize = new Vector2(size, size),
             };
 
-            _rotationAngle = CalculateRotationAngle(velocity);
+            _rotationAngle = spinSpeed != 0f ? 0f : CalculateRotationAngle(velocity);
         }
 
         public void Deactivate() => IsActive = false;
@@ -45,6 +48,10 @@ namespace Orc_Invaders.Entities
             Vector2 displacement = _velocity * deltaTime;
             Bounds = new Box2(Bounds.Min + displacement, Bounds.Max + displacement);
             CollisionShape.Center = Bounds.Center;
+            if (_spinSpeed != 0f)
+            {
+                _rotationAngle = (_rotationAngle + _spinSpeed * deltaTime) % 360f;
+            }
         }
 
         public void Render(Box2 texSource)
@@ -69,8 +76,6 @@ namespace Orc_Invaders.Entities
             }
         }
 
-        // Rotation is only used for directional projectiles like sword / orb.
-        // Diagonal velocities just pick the dominant axis — good enough visually.
         private float CalculateRotationAngle(Vector2 velocity)
         {
             if (MathF.Abs(velocity.X) > MathF.Abs(velocity.Y))

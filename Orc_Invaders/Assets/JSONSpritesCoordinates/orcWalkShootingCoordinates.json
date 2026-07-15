@@ -1,0 +1,55 @@
+[
+  {
+    "name": "shoot_0",
+    "x": 65,
+    "y": 1792,
+    "width": 65,
+    "height": 64
+  },
+
+  {
+    "name": "shoot_1",
+    "x": 260,
+    "y": 1792,
+    "width": 65,
+    "height": 64
+  },
+
+
+
+  {
+    "name": "shoot_2",
+    "x": 455,
+    "y": 1792,
+    "width": 65,
+    "height": 64
+  },
+
+
+  {
+    "name": "shoot_3",
+    "x": 650,
+    "y": 1792,
+    "width": 65,
+    "height": 64
+  },
+
+
+  {
+    "name": "shoot_4",
+    "x": 845,
+    "y": 1792,
+    "width": 65,
+    "height": 64
+  },
+  {
+
+
+    "name": "shoot_5",
+    "x": 1040,
+    "y": 1792,
+    "width": 65,
+    "height": 64
+  }
+  
+]

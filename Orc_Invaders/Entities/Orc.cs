@@ -1,6 +1,5 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
-using System.Collections.Generic;
 
 namespace Orc_Invaders.Entities
 {
@@ -10,19 +9,39 @@ namespace Orc_Invaders.Entities
         private Vector2 _endPos;
         private bool _movingToEnd = true;
         private float _speed = 0.3f;
-        private float _shootTimer = 0f;
-        private const float WeaponSpawnDelay = 2.0f;
+
+        private readonly SpriteAtlas _atlas;
+        private readonly AnimationController _animationController;
+        private bool _shouldSpawnWeapon = false;
 
         public override bool DisplaysHealthBar => false;
 
-        public Orc(Vector2 startPos, float size) : base(startPos, size, maxHealth: 1, "Orc.png")
+        public Orc(Vector2 startPos, float size) : base(startPos, size, maxHealth: 1, "LightOrc.png")
         {
             _startPos = startPos;
             _endPos = new Vector2(startPos.X + 0.4f, startPos.Y);
+
+            using (var coords = EmbeddedResource.LoadResource("orcWalkShootingCoordinates.json"))
+            using (var reader = new System.IO.StreamReader(coords))
+            {
+                _atlas = new SpriteAtlas(reader.ReadToEnd());
+            }
+
+            _animationController = new AnimationController(frameDuration: 0.3f, totalFrames: 6);
+            _animationController.Play();
         }
 
         public override void Update(float deltaTime, Vector2 playerCenter)
         {
+            _animationController.Update(deltaTime);
+
+
+            if (!_animationController.IsPlaying)
+            {
+                _shouldSpawnWeapon = true;
+                _animationController.Loop();
+            }
+
             Vector2 target = _movingToEnd ? _endPos : _startPos;
             Vector2 direction = target - Bounds.Center;
 
@@ -42,17 +61,18 @@ namespace Orc_Invaders.Entities
 
         public override void TrySpawnProjectiles(float deltaTime, List<Projectile> weaponList, Vector2 playerCenter)
         {
-            _shootTimer += deltaTime;
-            if (_shootTimer >= WeaponSpawnDelay)
+            if (_shouldSpawnWeapon)
             {
-                weaponList.Add(new Projectile(Bounds.Center, 0.05f, new Vector2(0f, -0.5f), "sword.png"));
-                _shootTimer = 0f;
+                weaponList.Add(new Projectile(Bounds.Center, 0.05f, new Vector2(0f, -0.5f), "sword.png", spinSpeed: 360f));
+                _shouldSpawnWeapon = false;
             }
         }
 
         public override void Render(Box2 textureSource)
         {
-            Draw.Sprite(EnemyTexture, Bounds, textureSource);
+            string spriteName = $"shoot_{_animationController.CurrentFrame}";
+            var uv = _atlas.GetUV(spriteName, EnemyTexture.Width, EnemyTexture.Height);
+            Draw.Sprite(EnemyTexture, Bounds, uv);
         }
     }
 }
