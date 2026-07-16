@@ -1,5 +1,5 @@
-﻿using Orc_Invaders.Framework;
-using OpenTK.Mathematics;
+﻿using OpenTK.Mathematics;
+using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
 using Orc_Invaders.UI;
 
@@ -24,7 +24,7 @@ namespace Orc_Invaders.Scenes
             _gameManager = gameManager;
             _font = new Font(EmbeddedResource.LoadTexture("ascii.png"));
 
-            MenuMusicPlayer.SetVolume(0.5f);
+            MusicPlayer.SetVolume(0.02f);
 
             var text = LanguageManager.Get(_gameManager.Settings.Language);
 

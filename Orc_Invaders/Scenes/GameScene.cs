@@ -1,9 +1,7 @@
-using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using Orc_Invaders.Entities;
 using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
-using Orc_Invaders.UI;
 using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Scenes
@@ -32,7 +30,7 @@ namespace Orc_Invaders.Scenes
             _gameManager = gameManager;
             _inputManager = inputManager;
 
-            MenuMusicPlayer.SetVolume(0.01f);
+            MusicPlayer.SetVolume(0.01f);
 
             _backgrounds = [
                 EmbeddedResource.LoadTexture("background1.jpg"),

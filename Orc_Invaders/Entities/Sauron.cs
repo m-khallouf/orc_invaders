@@ -1,6 +1,5 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
-using Zenseless.OpenTK;
 
 namespace Orc_Invaders.Entities
 {
