@@ -19,7 +19,7 @@ namespace Orc_Invaders.Entities
         public Orc(Vector2 startPos, float size) : base(startPos, size, maxHealth: 1, "LightOrc.png")
         {
             _startPos = startPos;
-            _endPos = new Vector2(startPos.X + 0.4f, startPos.Y);
+            _endPos = new Vector2(startPos.X + GameConstants.Wave1OrcPatrolOffset, startPos.Y);
 
             using (var coords = EmbeddedResource.LoadResource("orcWalkShootingCoordinates.json"))
             using (var reader = new System.IO.StreamReader(coords))
