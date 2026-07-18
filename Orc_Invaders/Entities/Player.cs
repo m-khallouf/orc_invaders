@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using OpenTK.Mathematics;
+﻿using OpenTK.Mathematics;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
@@ -135,7 +133,7 @@ namespace Orc_Invaders.Entities
                     if (_state == PlayerState.WalkUp || _state == PlayerState.WalkDown ||
                         _state == PlayerState.WalkLeft || _state == PlayerState.WalkRight)
                     {
-                        _animationController.Loop();
+                        _animationController.Play();
                     }
                 }
             }

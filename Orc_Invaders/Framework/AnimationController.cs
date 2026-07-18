@@ -24,12 +24,6 @@
             CurrentFrame = 0;
             _timer = 0f;
         }
-        public void Loop()
-        {
-            IsPlaying = true;
-            CurrentFrame = 0; // safe — we only call this when IsPlaying just became false
-            _timer = 0f;
-        }
 
         public void Update(float deltaTime)
         {

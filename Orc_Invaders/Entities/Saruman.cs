@@ -116,7 +116,7 @@ namespace Orc_Invaders.Entities
             _animationController.Update(deltaTime);
             if (!_animationController.IsPlaying)
             {
-                _animationController.Loop();
+                _animationController.Play();
             }
 
             if (!_hasReachedCenter)

@@ -1,6 +1,5 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
-using Orc_Invaders.Game;
 
 namespace Orc_Invaders.Entities
 {
@@ -42,7 +41,7 @@ namespace Orc_Invaders.Entities
             if (!_animationController.IsPlaying)
             {
                 _shouldSpawnWeapon = true;
-                _animationController.Loop();
+                _animationController.Play();
             }
 
             Vector2 target = _movingToEnd ? _endPos : _startPos;
