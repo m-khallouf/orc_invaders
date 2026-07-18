@@ -40,7 +40,7 @@ namespace Orc_Invaders.Scenes
 
             _player = new Player(_gameManager);
 
-            _currentWave = new Wave(_player, _currentWaveNumber);
+            _currentWave = new Wave(_player, _currentWaveNumber, _gameManager);
             _waveUi = new WaveUI(_currentWave, _gameManager);
             WireWaveUIEvents(inputManager);
         }
@@ -56,16 +56,17 @@ namespace Orc_Invaders.Scenes
             // Zoom out when wave 2 gameplay begins, zoom back in once Saruman is gone.
             if (_currentWaveNumber == 2)
             {
-                bool sarumanAlive = _currentWave.Enemies.Any(e => e is Saruman && !e.IsDead);
+                // Check if there's still a boss enemy alive (using DisplaysHealthBar property)
+                bool bossAlive = _currentWave.Enemies.Any(e => e.DisplaysHealthBar && !e.IsDead);
 
-                if (_currentWave.State == Wave.WaveState.Playing && sarumanAlive)
+                if (_currentWave.State == Wave.WaveState.Playing && bossAlive)
                 {
-                    // Zoom out while Saruman is alive and the wave is active
+                    // Zoom out while boss is alive and the wave is active
                     _gameManager.ZoomTo(ZoomedOutScale);
                 }
-                else if (!sarumanAlive && !_sarumanDefeated)
+                else if (!bossAlive && !_sarumanDefeated)
                 {
-                    // Saruman just died — zoom back in and record it so we don't
+                    // Boss just died — zoom back in and record it so we don't
                     // keep resetting the target every frame.
                     _sarumanDefeated = true;
                     _gameManager.ZoomTo(NormalScale);
@@ -82,7 +83,7 @@ namespace Orc_Invaders.Scenes
                 if (_currentWaveNumber <= 3)
                 {
                     _sarumanDefeated = false;
-                    _currentWave = new Wave(_player, _currentWaveNumber);
+                    _currentWave = new Wave(_player, _currentWaveNumber, _gameManager);
                     _waveUi = new WaveUI(_currentWave, _gameManager);
                     WireWaveUIEvents(inputManager);
                 }

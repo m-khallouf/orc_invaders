@@ -1,5 +1,6 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
+using Orc_Invaders.Game;
 
 namespace Orc_Invaders.Entities
 {
@@ -30,10 +31,14 @@ namespace Orc_Invaders.Entities
 
             _animationController = new AnimationController(frameDuration: 0.06f, totalFrames: 13);
             _animationController.Play();
+
+            // Make Sauron invulnerable during entrance to prevent one-shot kills
+            SetInvulnerable(EnemyEntranceInvulnerabilityDuration);
         }
 
         public override void Update(float deltaTime, Vector2 playerCenter)
         {
+            UpdateInvulnerability(deltaTime);
             _animationController.Update(deltaTime);
 
             if (!_animationController.IsPlaying)

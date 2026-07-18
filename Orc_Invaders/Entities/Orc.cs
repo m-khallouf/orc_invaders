@@ -1,5 +1,6 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Framework;
+using Orc_Invaders.Game;
 
 namespace Orc_Invaders.Entities
 {
@@ -9,6 +10,7 @@ namespace Orc_Invaders.Entities
         private Vector2 _endPos;
         private bool _movingToEnd = true;
         private float _speed = 0.3f;
+        private float Wave1OrcPatrolOffset = 0.4f;
 
         private readonly SpriteAtlas _atlas;
         private readonly AnimationController _animationController;
@@ -19,7 +21,7 @@ namespace Orc_Invaders.Entities
         public Orc(Vector2 startPos, float size) : base(startPos, size, maxHealth: 1, "LightOrc.png")
         {
             _startPos = startPos;
-            _endPos = new Vector2(startPos.X + GameConstants.Wave1OrcPatrolOffset, startPos.Y);
+            _endPos = new Vector2(startPos.X + Wave1OrcPatrolOffset, startPos.Y);
 
             using (var coords = EmbeddedResource.LoadResource("orcWalkShootingCoordinates.json"))
             using (var reader = new System.IO.StreamReader(coords))
@@ -33,6 +35,7 @@ namespace Orc_Invaders.Entities
 
         public override void Update(float deltaTime, Vector2 playerCenter)
         {
+            UpdateInvulnerability(deltaTime);
             _animationController.Update(deltaTime);
 
 
@@ -63,7 +66,7 @@ namespace Orc_Invaders.Entities
         {
             if (_shouldSpawnWeapon)
             {
-                weaponList.Add(new Projectile(Bounds.Center, 0.05f, new Vector2(0f, -0.5f), "sword.png", spinSpeed: 360f));
+                weaponList.Add(new Projectile(Bounds.Center, size: 0.05f, velocity: new Vector2(0f, -0.5f), "sword.png", spinSpeed: 360f));
                 _shouldSpawnWeapon = false;
             }
         }
