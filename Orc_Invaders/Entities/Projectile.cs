@@ -11,11 +11,6 @@ namespace Orc_Invaders.Entities
         public bool IsActive { get; private set; } = true;
         public BoxCollider CollisionShape { get; private set; }
 
-        public bool IsOutOfBounds =>
-            Bounds.Min.Y < -2f || Bounds.Max.Y > 2f ||
-            Bounds.Min.X < -2f || Bounds.Max.X > 2f ||
-            !IsActive;
-
         private readonly Texture2D _texture;
         private readonly Vector2 _velocity;
         private float _rotationAngle;
