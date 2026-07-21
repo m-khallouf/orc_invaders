@@ -13,7 +13,7 @@ namespace Orc_Invaders.Entities
         // Entrance target (Walks straight down from spawn)
         private readonly Vector2 _entranceTarget = new(0f, 0.15f);
         private bool _hasReachedCenter = false;
-        private const float EntranceSpeed = 1f;
+        private const float EntranceSpeed = 0.6f;
 
         // Patrol ranges
         private Vector2 _patrolMin;
@@ -57,7 +57,7 @@ namespace Orc_Invaders.Entities
             _animationController = new AnimationController(frameDuration: 0.08f, totalFrames: 7);
             _animationController.Play();
 
-            float halfPatrol = 0.3f;
+            float halfPatrol = 1f;
             _patrolMin = new Vector2(_entranceTarget.X - halfPatrol, _entranceTarget.Y);
             _patrolMax = new Vector2(_entranceTarget.X + halfPatrol, _entranceTarget.Y);
 
@@ -185,14 +185,15 @@ namespace Orc_Invaders.Entities
 
         private void FireVolley(List<Projectile> weaponList)
         {
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 12; i++)
             {
-                float angleDeg = _spinAngle + i * 45f;
+                float angleDeg = _spinAngle + i * 30f;
+
                 float angleRad = angleDeg * MathF.PI / 180f;
 
                 var velocity = new Vector2(
-                     MathF.Cos(angleRad) * WeaponSpeed,
-                    -MathF.Sin(angleRad) * WeaponSpeed);
+                    MathF.Cos(angleRad) * WeaponSpeed,
+                   -MathF.Sin(angleRad) * WeaponSpeed);
 
                 weaponList.Add(new Projectile(
                     Bounds.Center, WeaponSize, velocity, "orbitSaruman.png"));

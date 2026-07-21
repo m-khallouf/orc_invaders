@@ -19,7 +19,7 @@ namespace Orc_Invaders.Scenes
         private int _currentWaveNumber = 1;
 
         // Zoom levels
-        private const float ZoomedOutScale = 0.6f; // wave 2 zooms out to show the arena
+        private const float ZoomedOutScale = 0.8f; // wave 2 zooms out to show the arena
         private const float NormalScale = 1.0f;
 
         // Track whether Saruman is still alive so we know when to zoom back in.
