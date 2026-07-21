@@ -39,10 +39,11 @@ namespace Orc_Invaders.Scenes
             ];
 
             _player = new Player(_gameManager);
-
+            _player.FreezeForWaveStart();
             _currentWave = new Wave(_player, _currentWaveNumber, _gameManager);
             _waveUi = new WaveUI(_currentWave, _gameManager);
             WireWaveUIEvents(inputManager);
+
         }
 
         public override void Update(float deltaTime, InputManager inputManager)
@@ -75,15 +76,22 @@ namespace Orc_Invaders.Scenes
 
             if (_currentWave.IsCleared)
             {
-                _currentWaveNumber++;
-
-                // Always restore normal zoom when advancing between waves
                 _gameManager.ZoomTo(NormalScale);
+
+                _currentWaveNumber++;
 
                 if (_currentWaveNumber <= 3)
                 {
-                    _sarumanDefeated = false;
-                    _currentWave = new Wave(_player, _currentWaveNumber, _gameManager);
+                    _player.FreezeForWaveStart();
+
+                    _player.ClearProjectiles();
+
+                    _currentWave = new Wave(
+                        _player,
+                        _currentWaveNumber,
+                        _gameManager
+                    );
+
                     _waveUi = new WaveUI(_currentWave, _gameManager);
                     WireWaveUIEvents(inputManager);
                 }
@@ -92,6 +100,7 @@ namespace Orc_Invaders.Scenes
                     _gameManager.SwitchScene(new MenuScene(_gameManager));
                 }
             }
+
 
             if (_player.IsDead)
             {

@@ -23,6 +23,7 @@ namespace Orc_Invaders.Entities
         private const float BulletSize = 0.03f;
         private const float SpriteHeight = 0.2f;
         private const float SpawnBottomY = -0.8f;
+        private float _freezeTimer = 0f;
 
         private readonly GameManager _gameManager;
         public Health HealthSystem { get; private set; }
@@ -122,6 +123,15 @@ namespace Orc_Invaders.Entities
 
         public void Update(InputManager inputManager, float deltaTime)
         {
+
+            if (_freezeTimer > 0f)
+            {
+                _freezeTimer -= deltaTime;
+                UpdateProjectiles(deltaTime);
+                HealthSystem.Update(deltaTime);
+                return;
+            }
+
             HandlePlayerMovement(inputManager, deltaTime);
 
             if (_state != PlayerState.Idle)
@@ -325,5 +335,32 @@ namespace Orc_Invaders.Entities
             CollisionShape.Center = Bounds.Center;
             CollisionShape.HalfSize = (Bounds.Max - Bounds.Min) * 0.5f;
         }
+        public void FreezeForWaveStart()
+        {
+            _freezeTimer = 5f;
+
+            float width = Bounds.Max.X - Bounds.Min.X;
+            float height = Bounds.Max.Y - Bounds.Min.Y;
+
+            // gleiche Startposition wie Wave 1
+            Bounds = new Box2(
+                -width / 2f,
+                -0.8f,
+                width / 2f,
+                -0.8f + height
+            );
+
+            // immer nach oben schauen
+            _currentDirection = Direction.Up;
+            SetState(PlayerState.WalkUp);
+
+            UpdateCollisionShape();
+        }
+        public void ClearProjectiles()
+        {
+            _bullets.Clear();
+        }
+
+
     }
 }

@@ -13,7 +13,7 @@ namespace Orc_Invaders.Entities
         // Entrance target (Walks straight down from spawn)
         private readonly Vector2 _entranceTarget = new(0f, 0.15f);
         private bool _hasReachedCenter = false;
-        private const float EntranceSpeed = 0.6f;
+        private const float EntranceSpeed = 0.9f;
 
         // Patrol ranges
         private Vector2 _patrolMin;
@@ -185,9 +185,9 @@ namespace Orc_Invaders.Entities
 
         private void FireVolley(List<Projectile> weaponList)
         {
-            for (int i = 0; i < 12; i++)
+            for (int i = 0; i < 10; i++)
             {
-                float angleDeg = _spinAngle + i * 30f;
+                float angleDeg = _spinAngle + i * 35f;
 
                 float angleRad = angleDeg * MathF.PI / 180f;
 
