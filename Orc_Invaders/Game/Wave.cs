@@ -1,7 +1,5 @@
 ﻿using OpenTK.Mathematics;
 using Orc_Invaders.Entities;
-using Orc_Invaders.Framework;
-using Orc_Invaders.Game;
 
 namespace Orc_Invaders.Game
 {
@@ -41,7 +39,7 @@ namespace Orc_Invaders.Game
             switch (WaveNumber)
             {
                 case 1:
-                    SpawnOrcRow(count:5, startX:-1f, endX:0.3f, y:0.8f, size:0.12f);
+                    SpawnOrcRow(count: 5, startX: -1f, endX: 0.3f, y: 0.8f, size: 0.12f);
                     break;
 
                 case 2:
@@ -49,11 +47,11 @@ namespace Orc_Invaders.Game
                     // down to center. Size 0.35 makes him dominate the arena —
                     // the zoom-out exists specifically to let the player see him
                     // while still having room to dodge.
-                    Enemies.Add(new Saruman(startPos:new Vector2(0f, 1.4f), size:0.35f));
+                    Enemies.Add(new Saruman(startPos: new Vector2(0f, 1.4f), size: 0.2f));
                     break;
 
                 case 3:
-                    Enemies.Add(new Sauron(startPos:new Vector2(0f, 0.8f), size:0.35f));
+                    Enemies.Add(new Sauron(startPos: new Vector2(0f, 0.3f), size: 0.2f));
                     break;
             }
         }
@@ -119,10 +117,10 @@ namespace Orc_Invaders.Game
             // Add some padding so projectiles are removed a bit outside the visible area
             float padding = ProjectileOutOfBoundsPadding / zoomScale;
 
-            Weapons.RemoveAll(w => 
-                w.Bounds.Min.Y < -visibleHalfHeight - padding || 
+            Weapons.RemoveAll(w =>
+                w.Bounds.Min.Y < -visibleHalfHeight - padding ||
                 w.Bounds.Max.Y > visibleHalfHeight + padding ||
-                w.Bounds.Min.X < -visibleHalfWidth - padding || 
+                w.Bounds.Min.X < -visibleHalfWidth - padding ||
                 w.Bounds.Max.X > visibleHalfWidth + padding ||
                 !w.IsActive);
         }

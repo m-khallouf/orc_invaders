@@ -19,7 +19,7 @@ namespace Orc_Invaders.Entities
 
         private float _shootCooldown = 0f;
 
-        private const float ShootCooldownTime = 0.3f;
+        private const float ShootCooldownTime = 0.45f;
         private const float BulletSize = 0.03f;
         private const float SpriteHeight = 0.2f;
         private const float SpawnBottomY = -0.8f;
@@ -34,7 +34,7 @@ namespace Orc_Invaders.Entities
         private Direction _currentDirection = Direction.Down;
         private bool _isShooting = false;
 
-        private const float PlayerSpeed = 1.0f;
+        private const float PlayerSpeed = 0.8f;
         private const float BulletSpeed = 1.0f;
 
         private const float StaffOffsetUpX = -0.15f;

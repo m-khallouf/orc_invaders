@@ -13,13 +13,13 @@ namespace Orc_Invaders.Entities
         // Entrance target (Walks straight down from spawn)
         private readonly Vector2 _entranceTarget = new(0f, 0.15f);
         private bool _hasReachedCenter = false;
-        private const float EntranceSpeed = 0.4f;
+        private const float EntranceSpeed = 1f;
 
         // Patrol ranges
         private Vector2 _patrolMin;
         private Vector2 _patrolMax;
         private bool _patrolRight = true;
-        private const float PatrolSpeed = 0.15f;
+        private const float PatrolSpeed = 0.3f;
 
         // Weapon properties & shooting intervals
         private const int NumVolleys = 8;
