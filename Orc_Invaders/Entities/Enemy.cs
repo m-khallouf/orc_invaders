@@ -17,7 +17,7 @@ namespace Orc_Invaders.Entities
 
         protected float _invulnerabilityTimer;
 
-        public float EnemyEntranceInvulnerabilityDuration = 2.0f;
+        public float EnemyEntranceInvulnerabilityDuration = 3.0f;
 
         protected Enemy(Vector2 startPos, float size, int maxHealth, string texturePath)
         {

@@ -30,6 +30,7 @@ namespace Orc_Invaders.Entities
 
             _animationController = new AnimationController(frameDuration: 0.3f, totalFrames: 6);
             _animationController.Play();
+            SetInvulnerable(EnemyEntranceInvulnerabilityDuration);
         }
 
         public override void Update(float deltaTime, Vector2 playerCenter)
