@@ -23,7 +23,7 @@ namespace Orc_Invaders.Entities
         private const float BulletSize = 0.03f;
         private const float SpriteHeight = 0.2f;
         private const float SpawnBottomY = -0.8f;
-        private float _freezeTimer = 0f;
+        private float _shootLockTimer = 0f;
 
         private readonly GameManager _gameManager;
         public Health HealthSystem { get; private set; }
@@ -68,6 +68,9 @@ namespace Orc_Invaders.Entities
             InitializeBounds();
             CollisionShape = new BoxCollider();
             UpdateCollisionShape();
+
+            _currentDirection = Direction.Up;
+            SetState(PlayerState.WalkUp);
         }
 
         private void SetState(PlayerState newState)
@@ -117,20 +120,23 @@ namespace Orc_Invaders.Entities
                     _animationController.Play();
                     break;
                 case PlayerState.Idle:
+                    _startSpriteIndex = _currentDirection switch
+                    {
+                        Direction.Up => 61,
+                        Direction.Down => 79,
+                        Direction.Left => 70,
+                        Direction.Right => 88,
+                        _ => 61
+                    };
+                    _stateFrameCount = 1;
                     break;
             }
         }
 
         public void Update(InputManager inputManager, float deltaTime)
         {
-
-            if (_freezeTimer > 0f)
-            {
-                _freezeTimer -= deltaTime;
-                UpdateProjectiles(deltaTime);
-                HealthSystem.Update(deltaTime);
-                return;
-            }
+            if (_shootLockTimer > 0f)
+                _shootLockTimer -= deltaTime;
 
             HandlePlayerMovement(inputManager, deltaTime);
 
@@ -150,11 +156,10 @@ namespace Orc_Invaders.Entities
 
             UpdateCollisionShape();
 
-            if (inputManager.IsKeyPressed(Keys.Space)) Shoot();
+            if (inputManager.IsKeyPressed(Keys.Space) && _shootLockTimer <= 0f) Shoot();
 
             _shootCooldown -= deltaTime;
 
-            // Reset weapon/shooting state when the frame sequence hits its final frame
             if (_isShooting && (_animationController.CurrentFrame >= (_stateFrameCount - 1) || !_animationController.IsPlaying))
             {
                 _isShooting = false;
@@ -167,6 +172,8 @@ namespace Orc_Invaders.Entities
 
         public void Shoot()
         {
+            if (_shootLockTimer > 0f) return;
+
             if (_shootCooldown <= 0f)
             {
                 Vector2 bulletVelocity = _currentDirection switch
@@ -335,32 +342,16 @@ namespace Orc_Invaders.Entities
             CollisionShape.Center = Bounds.Center;
             CollisionShape.HalfSize = (Bounds.Max - Bounds.Min) * 0.5f;
         }
-        public void FreezeForWaveStart()
+        public void LockShootingForWaveStart(float duration = 5f)
         {
-            _freezeTimer = 5f;
-
-            float width = Bounds.Max.X - Bounds.Min.X;
-            float height = Bounds.Max.Y - Bounds.Min.Y;
-
-            // gleiche Startposition wie Wave 1
-            Bounds = new Box2(
-                -width / 2f,
-                -0.8f,
-                width / 2f,
-                -0.8f + height
-            );
-
-            // immer nach oben schauen
-            _currentDirection = Direction.Up;
-            SetState(PlayerState.WalkUp);
+            _shootLockTimer = duration;
 
             UpdateCollisionShape();
         }
+
         public void ClearProjectiles()
         {
             _bullets.Clear();
         }
-
-
     }
 }
