@@ -39,7 +39,7 @@ namespace Orc_Invaders.Scenes
             ];
 
             _player = new Player(_gameManager);
-            _player.FreezeForWaveStart();
+            _player.LockShootingForWaveStart();
             _currentWave = new Wave(_player, _currentWaveNumber, _gameManager);
             _waveUi = new WaveUI(_currentWave, _gameManager);
             WireWaveUIEvents(inputManager);
@@ -82,7 +82,7 @@ namespace Orc_Invaders.Scenes
 
                 if (_currentWaveNumber <= 3)
                 {
-                    _player.FreezeForWaveStart();
+                    _player.LockShootingForWaveStart();
 
                     _player.ClearProjectiles();
 
