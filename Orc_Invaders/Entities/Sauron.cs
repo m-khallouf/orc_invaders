@@ -15,8 +15,7 @@ namespace Orc_Invaders.Entities
         private const float Speed = 0.3f;
         private const float WeaponSpeed = 0.6f;
         private const float SpawnDelay = 0.75f;
-        private const float TexW = 816f;
-        private const float TexH = 314f;
+
 
         public override bool DisplaysHealthBar => true;
 
@@ -85,7 +84,7 @@ namespace Orc_Invaders.Entities
         public override void Render(Box2 textureSource)
         {
             string spriteName = $"shoot_{_facingDirection.ToString().ToLower()}_{_animationController.CurrentFrame}";
-            var uv = _atlas.GetUV(spriteName, TexW, TexH);
+            var uv = _atlas.GetUV(spriteName, EnemyTexture.Width, EnemyTexture.Height);
             Draw.Sprite(EnemyTexture, Bounds, uv);
         }
     }
