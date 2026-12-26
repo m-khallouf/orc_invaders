@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 810" role="img" aria-labelledby="t" fill="none" stroke-linecap="round" font-family="Excalifont, Virgil, 'Chalkboard SE', 'Segoe Print', 'Comic Neue', 'Comic Sans MS', cursive">
+<title id="t">How Orc Invaders flows from Program.cs through the scenes to the entities</title>
+<style>text{stroke:none}.flow{stroke-dasharray:9 7;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.flow{animation:none}.dot{display:none}}</style>
+<rect width="1000" height="810" rx="14" fill="#fffdf7"/>
+<text x="40" y="48" font-size="27" fill="#212529" text-anchor="start" font-weight="bold">How Orc Invaders flows</text>
+<path d="M30.5 230.5Q499.3 230.6 970.1 231.5M968.3 231.8Q968.2 307.0 968.5 380.5M968.6 381.0Q499.7 383.3 30.5 383.6M31.7 380.4Q30.3 306.6 31.3 231.2M29.3 233.1Q498.6 230.5 968.9 232.3M970.2 230.4Q970.6 306.5 968.4 380.9M969.3 382.3Q500.7 381.7 29.8 381.3M29.1 382.3Q31.2 307.8 30.1 233.4" stroke="#2f9e44" stroke-width="1.3" stroke-dasharray="7 7"/>
+<text x="46" y="256" font-size="14" fill="#2f9e44" text-anchor="start" font-weight="normal">one scene at a time</text>
+<rect x="40" y="80" width="200" height="80" rx="4" fill="#e9ecef"/><path d="M41.7 78.6Q140.9 79.2 239.7 80.9M238.3 80.6Q238.6 120.0 241.0 160.3M240.7 160.3Q141.5 159.3 40.3 159.8M39.9 160.6Q41.4 121.8 38.4 80.7M41.2 79.2Q140.6 82.0 239.6 80.6M238.8 78.6Q238.1 119.8 238.4 161.0M239.6 161.3Q138.5 159.0 38.5 159.8M41.1 161.3Q40.2 121.5 39.2 79.7" stroke="#343a40" stroke-width="1.7"/>
+<text x="140.0" y="117.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Program.cs</text>
+<text x="140.0" y="139.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">window + game loop</text>
+<rect x="390" y="80" width="220" height="80" rx="4" fill="#d0ebff"/><path d="M391.6 78.7Q499.4 81.5 608.8 79.0M610.3 79.1Q608.9 119.9 608.2 159.7M611.6 160.7Q499.5 160.3 390.1 160.4M391.4 161.0Q390.7 118.2 391.3 81.1M388.6 80.5Q499.6 79.6 608.4 78.4M609.4 78.4Q608.8 118.6 608.2 158.7M608.3 161.3Q498.4 159.5 390.4 158.7M389.5 158.6Q389.0 119.4 391.3 81.8" stroke="#1971c2" stroke-width="1.7"/>
+<text x="500.0" y="117.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">GameManager</text>
+<text x="500.0" y="139.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">runs the current scene</text>
+<rect x="750" y="80" width="220" height="80" rx="4" fill="#e5dbff"/><path d="M748.5 78.6Q859.9 79.9 969.4 79.2M968.3 81.6Q971.3 118.6 970.1 158.7M970.1 161.7Q860.2 158.1 751.3 160.7M748.8 161.0Q749.0 119.5 750.1 81.0M751.1 81.7Q859.3 78.9 971.3 81.1M969.0 80.1Q971.3 121.0 969.5 158.3M969.1 160.7Q858.1 159.1 751.6 159.8M751.6 159.5Q751.7 122.0 749.0 79.0" stroke="#6741d9" stroke-width="1.7"/>
+<text x="860.0" y="117.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Framework + UI</text>
+<text x="860.0" y="139.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">sprites, input, audio, buttons</text>
+<rect x="60" y="290" width="165" height="72" rx="4" fill="#d3f9d8"/><path d="M60.4 291.4Q141.3 288.8 226.2 289.9M223.5 290.6Q225.6 327.2 226.5 363.0M223.8 363.0Q143.5 361.9 59.4 363.1M59.6 363.6Q61.9 325.6 60.8 288.8M61.5 291.1Q141.0 288.6 223.7 291.2M224.5 290.2Q226.9 326.6 223.7 360.3M225.1 363.6Q144.4 362.6 59.8 363.3M59.1 361.3Q61.3 324.8 59.1 290.3" stroke="#2f9e44" stroke-width="1.7"/>
+<text x="142.5" y="323.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">SettingsScene</text>
+<text x="142.5" y="345.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">keys + language</text>
+<rect x="305" y="290" width="165" height="72" rx="4" fill="#d3f9d8"/><path d="M303.7 291.5Q386.5 289.7 469.5 289.8M469.7 291.5Q470.3 327.6 470.0 362.1M469.8 360.9Q387.6 360.1 303.2 363.1M305.8 362.2Q303.7 325.9 304.4 290.1M303.6 290.2Q387.7 291.1 469.1 289.2M470.2 290.9Q471.1 326.0 471.5 361.8M470.0 362.7Q388.0 362.0 304.8 362.1M305.7 363.4Q304.9 327.8 306.6 289.1" stroke="#2f9e44" stroke-width="1.7"/>
+<text x="387.5" y="323.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">MenuScene</text>
+<text x="387.5" y="345.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">start here</text>
+<rect x="560" y="290" width="165" height="72" rx="4" fill="#d3f9d8"/><path d="M561.2 288.7Q642.7 291.8 723.6 289.8M723.5 290.6Q723.3 325.0 726.0 363.4M725.6 360.7Q641.1 362.9 561.4 363.7M559.6 362.0Q558.9 327.8 561.8 291.2M560.1 289.4Q641.1 289.7 723.9 289.3M725.2 289.8Q725.9 324.1 723.3 361.4M723.4 363.7Q643.0 362.0 561.0 363.7M558.3 363.0Q558.4 325.1 559.2 288.7" stroke="#2f9e44" stroke-width="1.7"/>
+<text x="642.5" y="323.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">GameScene</text>
+<text x="642.5" y="345.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">the battle</text>
+<rect x="790" y="290" width="170" height="72" rx="4" fill="#d3f9d8"/><path d="M791.1 289.1Q874.7 291.6 958.7 291.5M958.5 288.4Q960.3 326.8 960.7 361.7M960.5 363.1Q873.3 363.8 788.5 363.3M789.8 361.4Q788.3 327.5 790.2 291.5M790.1 289.1Q874.1 288.5 958.6 288.8M959.3 289.3Q958.2 324.8 960.9 361.2M959.4 360.3Q875.0 360.7 789.1 360.3M788.9 361.9Q790.9 326.2 791.6 288.6" stroke="#2f9e44" stroke-width="1.7"/>
+<text x="875.0" y="323.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">GameOverScene</text>
+<text x="875.0" y="345.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">out of health</text>
+<rect x="250" y="450" width="180" height="72" rx="4" fill="#ffe8cc"/><path d="M250.0 451.2Q341.3 449.7 429.6 450.0M429.4 451.2Q430.8 487.9 430.7 522.5M428.4 520.7Q339.6 521.4 248.5 522.9M248.5 523.2Q249.0 484.7 251.3 450.6M249.3 449.9Q339.1 449.0 428.8 449.8M431.7 450.2Q429.1 487.8 429.1 523.7M428.2 521.6Q339.2 521.4 249.9 522.0M248.2 521.2Q248.8 486.0 248.5 449.6" stroke="#e8590c" stroke-width="1.7"/>
+<text x="340.0" y="483.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Player</text>
+<text x="340.0" y="505.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">move, shoot, health</text>
+<rect x="552" y="450" width="180" height="72" rx="4" fill="#d0ebff"/><path d="M551.3 449.0Q640.2 448.1 732.3 450.1M732.8 451.4Q733.0 486.6 731.6 521.4M732.8 522.5Q643.9 520.6 550.4 523.2M552.8 523.1Q553.6 486.5 550.7 450.1M553.1 451.2Q642.0 451.3 732.3 451.4M731.0 448.3Q732.7 486.8 730.7 521.5M732.2 522.5Q640.4 523.3 552.5 522.7M553.1 522.9Q552.0 484.0 552.0 450.1" stroke="#1971c2" stroke-width="1.7"/>
+<text x="642.0" y="483.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Wave</text>
+<text x="642.0" y="505.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">spawns + collisions</text>
+<rect x="800" y="450" width="165" height="72" rx="4" fill="#d3f9d8"/><path d="M800.9 449.1Q883.1 448.3 963.5 449.2M965.9 451.7Q965.9 484.8 965.0 521.6M966.0 522.4Q882.4 522.7 800.5 520.5M800.9 521.3Q798.6 485.0 800.2 448.2M800.6 450.7Q880.7 449.1 965.6 449.2M964.9 448.6Q965.1 485.9 966.4 520.9M963.3 521.9Q884.4 523.7 801.2 523.7M799.0 523.6Q799.8 485.1 799.0 450.3" stroke="#2f9e44" stroke-width="1.7"/>
+<text x="882.5" y="483.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">WaveUI</text>
+<text x="882.5" y="505.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">HUD + pause menu</text>
+<rect x="250" y="610" width="180" height="72" rx="4" fill="#ffe8cc"/><path d="M251.6 608.7Q338.6 610.1 431.2 610.0M429.0 611.4Q431.5 646.8 430.0 680.3M429.8 681.3Q338.0 682.0 248.7 681.4M248.2 682.9Q249.3 647.4 251.2 608.6M251.4 609.2Q341.7 610.9 429.5 609.6M429.5 609.7Q432.0 646.4 429.2 680.4M429.2 683.6Q338.4 683.3 249.1 681.2M249.5 683.6Q250.0 644.8 251.4 611.1" stroke="#e8590c" stroke-width="1.7"/>
+<text x="340.0" y="643.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Projectile</text>
+<text x="340.0" y="665.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">spells, swords, fire</text>
+<rect x="490" y="610" width="140" height="72" rx="4" fill="#ffe8cc"/><path d="M491.6 610.2Q560.5 611.7 630.8 608.4M630.9 610.5Q630.9 645.8 629.2 680.4M629.9 681.4Q561.7 680.5 489.3 682.9M490.6 681.3Q491.9 645.0 490.2 609.6M488.9 611.5Q558.7 608.6 630.0 609.0M629.8 608.7Q631.6 648.0 628.9 680.5M629.1 681.1Q559.4 680.4 490.3 683.4M489.7 682.1Q491.0 645.7 489.6 609.4" stroke="#e8590c" stroke-width="1.7"/>
+<text x="560.0" y="643.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Orc</text>
+<text x="560.0" y="665.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">wave 1</text>
+<rect x="660" y="610" width="140" height="72" rx="4" fill="#ffe8cc"/><path d="M661.7 608.7Q728.2 609.1 800.0 610.5M799.2 609.1Q801.5 644.9 799.6 681.8M801.3 680.3Q731.8 683.4 658.3 682.8M660.3 680.2Q661.6 645.9 659.6 611.5M661.7 609.1Q731.3 611.4 798.6 608.8M801.6 610.8Q800.1 646.7 800.5 683.0M798.3 683.0Q729.8 682.2 659.0 683.5M658.7 681.1Q660.6 645.2 660.5 610.7" stroke="#e8590c" stroke-width="1.7"/>
+<text x="730.0" y="643.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Saruman</text>
+<text x="730.0" y="665.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">wave 2</text>
+<rect x="830" y="610" width="135" height="72" rx="4" fill="#ffe8cc"/><path d="M830.1 610.3Q895.9 608.3 964.6 609.0M964.3 609.9Q965.4 644.0 966.7 682.5M964.0 681.1Q899.0 681.9 831.7 682.7M830.0 682.6Q829.2 644.1 829.7 609.1M829.0 608.3Q898.2 611.7 964.4 609.7M966.1 610.9Q965.7 644.8 965.0 680.9M966.2 681.0Q899.4 681.2 829.0 682.9M830.0 680.9Q829.2 647.8 829.0 609.7" stroke="#e8590c" stroke-width="1.7"/>
+<text x="897.5" y="643.0" font-size="19" fill="#212529" text-anchor="middle" font-weight="bold">Sauron</text>
+<text x="897.5" y="665.0" font-size="13.5" fill="#495057" text-anchor="middle" font-weight="normal">wave 3</text>
+<path class="flow" d="M244 120Q314.0 111.6 384 120" stroke="#495057" stroke-width="2"/>
+<path d="M383.6 119.9Q378.5 123.9 371.4 124.8" stroke="#495057" stroke-width="2"/>
+<path d="M383.5 119.9Q377.1 114.7 373.5 113.5" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.000;0.167;1" path="M244 120Q314.0 111.6 384 120"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.001;0.167"/></circle>
+<text x="314" y="104" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">update + render</text>
+<path class="flow" d="M614 120Q679.0 112.2 744 120" stroke="#6741d9" stroke-width="2"/>
+<path d="M744.5 119.8Q738.8 124.1 731.3 124.7" stroke="#6741d9" stroke-width="2"/>
+<path d="M744.2 119.9Q739.5 114.6 732.9 112.8" stroke="#6741d9" stroke-width="2"/>
+<text x="680" y="104" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">used everywhere</text>
+<path class="flow" d="M500 164Q503.78 195.5 500 227" stroke="#495057" stroke-width="2"/>
+<path d="M499.7 226.8Q496.6 218.9 496.3 214.3" stroke="#495057" stroke-width="2"/>
+<path d="M499.8 227.4Q505.4 220.4 507.4 216.0" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.167;0.333;1" path="M500 164Q503.78 195.5 500 227"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.167;0.333"/></circle>
+<path class="flow" d="M300 326Q265.5 330.14 231 326" stroke="#495057" stroke-width="2"/>
+<path d="M230.8 326.5Q235.3 323.8 242.9 321.6" stroke="#495057" stroke-width="2"/>
+<path d="M230.9 326.4Q238.1 327.6 242.3 332.5" stroke="#495057" stroke-width="2"/>
+<path d="M300.5 325.7Q292.7 327.8 289.3 333.5" stroke="#495057" stroke-width="2"/>
+<path d="M300.5 326.1Q293.2 323.0 287.4 322.0" stroke="#495057" stroke-width="2"/>
+<path class="flow" d="M474 316Q514.0 311.2 554 316" stroke="#495057" stroke-width="2"/>
+<path d="M553.4 316.3Q547.1 317.2 542.2 320.4" stroke="#495057" stroke-width="2"/>
+<path d="M553.7 316.0Q550.3 310.6 543.6 309.5" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.333;0.500;1" path="M474 316Q514.0 311.2 554 316"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.333;0.500"/></circle>
+<text x="514" y="306" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">play</text>
+<path class="flow" d="M556 344Q516.0 348.8 476 344" stroke="#495057" stroke-width="2"/>
+<path d="M475.9 344.0Q481.7 340.9 488.8 339.4" stroke="#495057" stroke-width="2"/>
+<path d="M476.4 344.3Q482.7 348.5 487.1 350.8" stroke="#495057" stroke-width="2"/>
+<text x="516" y="366" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">win</text>
+<path class="flow" d="M729 326Q757.0 322.64 785 326" stroke="#495057" stroke-width="2"/>
+<path d="M785.3 325.5Q778.1 327.6 772.3 330.5" stroke="#495057" stroke-width="2"/>
+<path d="M784.4 326.1Q778.5 320.8 773.8 319.6" stroke="#495057" stroke-width="2"/>
+<text x="758" y="314" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">defeat</text>
+<path class="flow" d="M880 286Q640 228 392 285" stroke="#495057" stroke-width="2"/>
+<path d="M391.7 284.5Q398.6 282.9 401.7 276.9" stroke="#495057" stroke-width="2"/>
+<path d="M391.7 284.9Q399.2 286.2 404.8 288.1" stroke="#495057" stroke-width="2"/>
+<text x="640" y="277" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">any key</text>
+<path class="flow" d="M575 366Q497.24 415.4 410 445" stroke="#495057" stroke-width="2"/>
+<path d="M410.2 444.5Q415.6 441.8 419.7 435.6" stroke="#495057" stroke-width="2"/>
+<path d="M410.3 444.6Q416.7 445.3 422.6 446.3" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.500;0.667;1" path="M575 366Q497.24 415.4 410 445"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.500;0.667"/></circle>
+<path class="flow" d="M643 366Q647.74 405.5 643 445" stroke="#495057" stroke-width="2"/>
+<path d="M643.1 444.8Q639.5 440.4 638.7 433.3" stroke="#495057" stroke-width="2"/>
+<path d="M643.4 445.2Q646.5 438.5 650.6 433.6" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.500;0.667;1" path="M643 366Q647.74 405.5 643 445"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.500;0.667"/></circle>
+<path class="flow" d="M712 366Q790.74 396.62 860 445" stroke="#495057" stroke-width="2"/>
+<path d="M860.4 445.5Q853.5 445.2 846.6 442.7" stroke="#495057" stroke-width="2"/>
+<path d="M860.6 445.1Q855.3 438.1 854.2 433.5" stroke="#495057" stroke-width="2"/>
+<path class="flow" d="M340 526Q344.74 565.5 340 605" stroke="#495057" stroke-width="2"/>
+<path d="M339.7 605.3Q339.4 598.6 336.3 592.2" stroke="#495057" stroke-width="2"/>
+<path d="M339.7 604.8Q343.9 600.0 346.6 593.7" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.667;0.833;1" path="M340 526Q344.74 565.5 340 605"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.667;0.833"/></circle>
+<text x="318" y="570" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">fires</text>
+<path class="flow" d="M612 526Q593.24 568.32 565 605" stroke="#495057" stroke-width="2"/>
+<path d="M565.2 604.6Q565.3 599.0 567.1 592.1" stroke="#495057" stroke-width="2"/>
+<path d="M564.8 604.6Q571.5 600.8 577.0 599.2" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.667;0.833;1" path="M612 526Q593.24 568.32 565 605"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.667;0.833"/></circle>
+<path class="flow" d="M650 526Q690.74 561.18 722 605" stroke="#495057" stroke-width="2"/>
+<path d="M721.9 605.1Q714.6 600.3 710.8 598.3" stroke="#495057" stroke-width="2"/>
+<path d="M721.9 604.7Q719.6 599.4 719.6 592.7" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.667;0.833;1" path="M650 526Q690.74 561.18 722 605"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.667;0.833"/></circle>
+<path class="flow" d="M700 526Q797.24 554.4 885 605" stroke="#495057" stroke-width="2"/>
+<path d="M884.8 604.9Q877.8 604.8 872.5 604.6" stroke="#495057" stroke-width="2"/>
+<path d="M885.3 604.6Q880.8 598.4 877.1 594.7" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.667;0.833;1" path="M700 526Q797.24 554.4 885 605"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.667;0.833"/></circle>
+<path class="flow" d="M560 687Q455 735 345 688" stroke="#495057" stroke-width="2"/>
+<path d="M344.9 688.5Q351.2 689.0 357.9 687.0" stroke="#495057" stroke-width="2"/>
+<path d="M345.2 688.5Q347.3 693.1 353.0 697.9" stroke="#495057" stroke-width="2"/>
+<circle class="dot" r="5.5" fill="#e03131" opacity="0"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.833;1.000;1" path="M560 687Q455 735 345 688"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.833;1.000"/></circle>
+<text x="455" y="738" font-size="14" fill="#495057" text-anchor="middle" font-weight="normal">enemies fire back</text>
+<path d="M40.7 764.2Q50.5 765.0 60.1 766.5M61.1 766.7Q58.4 774.0 58.9 781.7M59.9 781.4Q52.8 784.9 43.5 782.6M43.2 781.8Q43.6 774.5 43.0 764.0M43.2 763.9Q50.6 766.4 59.0 764.6M58.6 764.1Q60.1 773.5 60.8 784.4M60.9 781.3Q49.2 783.2 43.2 781.6M42.5 782.3Q42.4 774.2 41.7 765.3" fill="#e9ecef" stroke="#343a40" stroke-width="1.5"/><rect x="43" y="766" width="16" height="16" fill="#e9ecef"/>
+<text x="70" y="780" font-size="15" fill="#495057" text-anchor="start" font-weight="normal">Orc_Invaders/</text>
+<path d="M231.8 764.8Q240.7 765.6 248.3 765.4M250.9 766.0Q250.0 772.9 249.8 781.8M248.7 782.8Q240.9 781.4 230.5 782.8M232.5 781.5Q232.0 772.2 232.8 766.0M232.0 764.6Q241.0 763.2 251.6 763.7M250.8 766.1Q251.4 776.0 248.9 784.7M251.5 781.8Q241.0 784.8 233.0 784.6M232.9 781.8Q230.3 773.4 233.4 764.2" fill="#d0ebff" stroke="#1971c2" stroke-width="1.5"/><rect x="233" y="766" width="16" height="16" fill="#d0ebff"/>
+<text x="260" y="780" font-size="15" fill="#495057" text-anchor="start" font-weight="normal">Game/</text>
+<path d="M342.0 766.5Q352.3 763.6 358.9 764.1M358.3 763.9Q360.0 773.3 358.8 784.6M358.8 784.0Q351.7 784.6 340.6 783.1M343.3 783.2Q342.5 773.4 342.3 766.4M342.5 764.6Q349.4 767.0 361.1 764.2M359.5 766.0Q362.0 774.3 359.8 781.8M361.2 782.1Q352.0 781.2 342.5 784.7M341.3 781.2Q342.3 774.7 340.3 763.7" fill="#d3f9d8" stroke="#2f9e44" stroke-width="1.5"/><rect x="343" y="766" width="16" height="16" fill="#d3f9d8"/>
+<text x="370" y="780" font-size="15" fill="#495057" text-anchor="start" font-weight="normal">Scenes/</text>
+<path d="M472.0 766.4Q481.5 764.7 488.7 764.0M488.2 764.5Q490.6 772.1 488.6 782.5M490.3 781.9Q479.9 783.3 472.4 782.9M471.1 781.7Q470.5 775.7 470.5 765.5M471.6 764.2Q482.5 766.1 488.2 765.5M490.5 764.8Q490.2 773.4 491.6 783.8M488.4 783.1Q480.0 784.6 471.7 782.1M470.2 783.2Q470.2 775.1 473.6 763.7" fill="#ffe8cc" stroke="#e8590c" stroke-width="1.5"/><rect x="473" y="766" width="16" height="16" fill="#ffe8cc"/>
+<text x="500" y="780" font-size="15" fill="#495057" text-anchor="start" font-weight="normal">Entities/</text>
+<path d="M622.0 765.5Q629.8 765.4 641.1 763.8M638.4 766.4Q639.2 773.2 641.0 783.8M640.9 782.9Q629.0 784.4 622.9 782.8M621.0 781.3Q620.9 772.4 621.4 765.9M622.8 764.2Q631.8 766.4 640.2 764.8M639.2 765.5Q641.2 774.1 641.7 782.0M639.1 782.0Q632.5 781.1 622.9 784.6M623.4 782.4Q623.0 773.3 621.1 766.5" fill="#e5dbff" stroke="#6741d9" stroke-width="1.5"/><rect x="623" y="766" width="16" height="16" fill="#e5dbff"/>
+<text x="650" y="780" font-size="15" fill="#495057" text-anchor="start" font-weight="normal">Framework/ and UI/</text>
+</svg>

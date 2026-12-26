@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.13.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.17.2" />
     <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="Zenseless.OpenTK" Version="0.1.97" />
   </ItemGroup>
@@ -16,6 +16,5 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <TargetPath>Assets\Audio\lotr.mp3</TargetPath>
     </Content>
-    <Compile Include="Framework\\InputManager.cs" />
   </ItemGroup>
 </Project>

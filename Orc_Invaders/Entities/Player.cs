@@ -1,5 +1,4 @@
 ﻿using OpenTK.Mathematics;
-using OpenTK.Windowing.GraphicsLibraryFramework;
 using Orc_Invaders.Framework;
 using Orc_Invaders.Game;
 
@@ -156,7 +155,7 @@ namespace Orc_Invaders.Entities
 
             UpdateCollisionShape();
 
-            if (inputManager.IsKeyPressed(Keys.Space) && _shootLockTimer <= 0f) Shoot();
+            if (inputManager.IsKeyPressed(_gameManager.Settings.Shoot) && _shootLockTimer <= 0f) Shoot();
 
             _shootCooldown -= deltaTime;
 
